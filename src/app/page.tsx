@@ -82,13 +82,12 @@ export default function LandingPage() {
 				</h1>
 
 				<p className="mx-auto mt-6 mb-12 max-w-[520px] animate-rise text-lg text-text-secondary leading-relaxed [animation-delay:0.2s]">
-					Enter any UK registration plate and instantly access the full picture
-					— official DVLA data, complete MOT history, and detailed trim
-					specifications.
+					Enter any UK registration plate and instantly access official DVLA
+					data, complete MOT history, and detailed trim specifications.
 				</p>
 
 				{/* Reg plate input */}
-				<div className="mx-auto flex max-w-[520px] animate-rise items-stretch overflow-hidden rounded-2xl border border-border bg-card shadow-[0_4px_20px_rgba(0,0,0,0.04),0_1px_3px_rgba(0,0,0,0.03)] backdrop-blur-[20px] transition-all duration-300 [animation-delay:0.3s] focus-within:border-brand-600/30 focus-within:shadow-[0_4px_30px_rgba(22,163,74,0.1),0_1px_3px_rgba(0,0,0,0.03)]">
+				<div className="mx-auto flex max-w-[520px] animate-rise items-stretch overflow-hidden rounded-2xl border-2 border-border bg-card shadow-[0_4px_20px_rgba(0,0,0,0.04),0_1px_3px_rgba(0,0,0,0.03)] backdrop-blur-[20px] transition-all duration-300 [animation-delay:0.3s] focus-within:border-brand-600/30 focus-within:shadow-[0_4px_30px_rgba(22,163,74,0.1),0_1px_3px_rgba(0,0,0,0.03)]">
 					<div className="flex flex-col items-center justify-center gap-0.5 rounded-l-2xl bg-[#FFD700] px-3 font-bold font-display text-black text-sm">
 						<Image alt="GB flag" height={20} src="/GB.svg" width={20} />
 						GB
@@ -125,7 +124,7 @@ export default function LandingPage() {
 								<span className="gradient-text">UK government data</span>
 							</h2>
 							<p className="mb-8 max-w-md text-sm text-text-secondary leading-relaxed">
-								Every lookup pulls live data directly from DVLA and DVSA — the
+								Every lookup pulls live data directly from DVLA and DVSA, the
 								same systems used by insurers, dealers, and the police. Always
 								accurate, always up to date.
 							</p>
@@ -140,20 +139,21 @@ export default function LandingPage() {
 										Vehicles
 									</div>
 								</div>
-								<div className="rounded-2xl bg-surface px-4 py-5 text-center">
-									<div className="font-display font-extrabold text-2xl text-brand-600 sm:text-3xl">
-										&lt;1s
-									</div>
-									<div className="mt-1 font-medium text-text-tertiary text-xs">
-										Response
-									</div>
-								</div>
+
 								<div className="rounded-2xl bg-surface px-4 py-5 text-center">
 									<div className="font-display font-extrabold text-2xl text-brand-600 sm:text-3xl">
 										100%
 									</div>
 									<div className="mt-1 font-medium text-text-tertiary text-xs">
 										Free
+									</div>
+								</div>
+								<div className="rounded-2xl bg-surface px-4 py-5 text-center">
+									<div className="font-display font-extrabold text-2xl text-brand-600 sm:text-3xl">
+										0
+									</div>
+									<div className="mt-1 font-medium text-text-tertiary text-xs">
+										Ads
 									</div>
 								</div>
 							</div>
@@ -175,29 +175,8 @@ export default function LandingPage() {
 						</div>
 
 						{/* Right — placeholder image */}
-						<div className="relative hidden min-h-[400px] lg:block">
-							<div className="gradient-brand-full absolute inset-0 opacity-10" />
-							<div className="flex h-full flex-col items-center justify-center gap-4 p-12">
-								<div className="flex size-24 items-center justify-center rounded-2xl border-2 border-brand-600/20 border-dashed bg-brand-100/50">
-									<svg
-										className="text-brand-600/40"
-										fill="none"
-										height="32"
-										stroke="currentColor"
-										strokeWidth="1.5"
-										viewBox="0 0 24 24"
-										width="32"
-									>
-										<title>Placeholder image</title>
-										<rect height="18" rx="2" ry="2" width="18" x="3" y="3" />
-										<circle cx="8.5" cy="8.5" r="1.5" />
-										<path d="M21 15l-5-5L5 21" />
-									</svg>
-								</div>
-								<span className="font-medium text-brand-600/40 text-sm">
-									Image placeholder
-								</span>
-							</div>
+						<div className="relative hidden min-h-[400px] lg:flex lg:items-center">
+							<Image alt="Data" height={450} src="/homepage.png" width={500} />
 						</div>
 					</div>
 				</div>
@@ -348,22 +327,106 @@ export default function LandingPage() {
 				</div>
 			</section>
 
-			{/* CTA */}
-			<section className="relative z-5 px-6 py-24 lg:px-12">
-				<div className="cta-noise gradient-brand-full relative mx-auto max-w-[900px] overflow-hidden rounded-[28px] px-12 py-20 text-center text-white">
-					<h2 className="relative font-display font-extrabold text-[clamp(2rem,4vw,3.5rem)] tracking-tight">
-						Ready to look up your vehicle?
+			{/* CTA — full width */}
+			<section className="cta-noise relative z-5 mt-16 overflow-hidden bg-text-primary py-28 sm:py-36">
+				{/* Decorative grid lines */}
+				<div
+					className="pointer-events-none absolute inset-0 opacity-[0.04]"
+					style={{
+						backgroundImage:
+							"linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+						backgroundSize: "80px 80px",
+					}}
+				/>
+
+				{/* Glow accent */}
+				<div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+					<div className="size-[600px] rounded-full bg-brand-600/20 blur-[120px]" />
+				</div>
+
+				<div className="relative mx-auto max-w-[900px] px-6 text-center lg:px-12">
+					{/* Eyebrow */}
+					<div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 font-medium text-sm text-white/60 backdrop-blur-sm">
+						<span className="inline-block size-2 animate-pulse rounded-full bg-brand-500" />
+						Free forever — no credit card needed
+					</div>
+
+					<h2 className="mx-auto max-w-[700px] font-display font-extrabold text-[clamp(2.2rem,5vw,4rem)] text-white leading-[1.1] tracking-tight">
+						Stop Googling your car.
+						<br />
+						<span className="gradient-text">Start knowing it.</span>
 					</h2>
-					<p className="relative mx-auto mt-4 mb-10 max-w-[420px] text-lg leading-relaxed opacity-85">
-						Free, instant, and comprehensive. The best way to understand any UK
-						vehicle.
+
+					<p className="mx-auto mt-6 max-w-[500px] text-base text-white/50 leading-relaxed sm:text-lg">
+						40 million UK vehicles. Full DVLA records, MOT history, and detailed
+						specs — all from a single registration plate.
 					</p>
-					<Link
-						className="relative inline-block rounded-full bg-white px-10 py-3.5 font-bold font-sans text-brand-600 text-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)]"
-						href="/"
-					>
-						Get Started Free
-					</Link>
+
+					{/* Inline CTA input */}
+					<div className="mx-auto mt-10 flex max-w-[480px] items-stretch overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-[0_0_60px_rgba(22,163,74,0.15)] backdrop-blur-md">
+						<input
+							aria-label="Vehicle registration plate"
+							className="min-w-0 flex-1 border-none bg-transparent px-5 py-4 font-display font-semibold text-base text-white uppercase tracking-wider outline-none placeholder:font-normal placeholder:text-white/30 placeholder:normal-case placeholder:tracking-normal"
+							maxLength={8}
+							placeholder="Enter reg plate..."
+							type="text"
+						/>
+						<button
+							className="shrink-0 cursor-pointer whitespace-nowrap bg-white px-6 font-bold font-sans text-brand-600 text-sm transition-all duration-300 hover:bg-brand-100 sm:px-8"
+							type="button"
+						>
+							Look Up Now
+						</button>
+					</div>
+
+					{/* Trust line */}
+					<div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-white/30 text-xs">
+						<span className="flex items-center gap-1.5">
+							<svg
+								className="text-brand-500"
+								fill="none"
+								height="14"
+								stroke="currentColor"
+								strokeWidth="2"
+								viewBox="0 0 24 24"
+								width="14"
+							>
+								<title>Check</title>
+								<path d="M20 6L9 17l-5-5" />
+							</svg>
+							No signup required
+						</span>
+						<span className="flex items-center gap-1.5">
+							<svg
+								className="text-brand-500"
+								fill="none"
+								height="14"
+								stroke="currentColor"
+								strokeWidth="2"
+								viewBox="0 0 24 24"
+								width="14"
+							>
+								<title>Check</title>
+								<path d="M20 6L9 17l-5-5" />
+							</svg>
+							Instant results
+						</span>
+						<span className="flex items-center gap-1.5">
+							<svg
+								className="text-brand-500"
+								fill="none"
+								height="14"
+								stroke="currentColor"
+								strokeWidth="2"
+								viewBox="0 0 24 24"
+								width="14"
+							>
+								<title>Check</title>
+								<path d="M20 6L9 17l-5-5" />
+							</svg>
+							Official DVLA data
+						</span>
+					</div>
 				</div>
 			</section>
 
