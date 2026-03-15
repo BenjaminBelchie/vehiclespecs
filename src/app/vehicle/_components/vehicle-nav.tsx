@@ -41,11 +41,6 @@ export function VehicleNav() {
             href="/garage"
           >
             My Garage
-            {count > 0 && (
-              <span className="absolute -top-1.5 -right-2.5 flex size-4 items-center justify-center rounded-full bg-brand-600 font-bold text-[10px] text-white">
-                {count}
-              </span>
-            )}
           </Link>
           <UserButton />
         </Show>
