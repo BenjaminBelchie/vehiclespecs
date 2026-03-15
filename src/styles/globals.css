@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html {
+	scroll-behavior: smooth;
+}
+
 @theme {
 	--font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif,
 		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",

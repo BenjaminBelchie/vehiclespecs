@@ -1,5 +1,6 @@
 import "~/styles/globals.css";
 
+import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Outfit, Sora } from "next/font/google";
 
@@ -28,7 +29,9 @@ export default function RootLayout({
 	return (
 		<html className={`${outfit.variable} ${sora.variable}`} lang="en">
 			<body>
-				<TRPCReactProvider>{children}</TRPCReactProvider>
+				<ClerkProvider>
+					<TRPCReactProvider>{children}</TRPCReactProvider>
+				</ClerkProvider>
 			</body>
 		</html>
 	);

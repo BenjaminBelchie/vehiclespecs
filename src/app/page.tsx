@@ -1,8 +1,9 @@
-import { ArrowUpRightIcon } from "lucide-react";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FeatureCard } from "~/app/_components/feature-card";
+import { RegSearchForm } from "~/app/_components/reg-search-form";
 import { SectionHeader } from "~/app/_components/section-header";
 import { StepCard } from "~/app/_components/step-card";
 
@@ -47,12 +48,27 @@ export default function LandingPage() {
 							</a>
 						</li>
 					</ul>
-					<button
-						className="rounded-full bg-brand-600 px-6 py-2.5 font-sans font-semibold text-sm text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-500 hover:shadow-[0_4px_15px_rgba(22,163,74,0.3)]"
-						type="button"
-					>
-						Look Up
-					</button>
+					<Show when="signed-out">
+						<SignInButton>
+							<button
+								className="font-medium text-sm text-text-secondary transition-colors duration-300 hover:text-brand-600"
+								type="button"
+							>
+								Sign In
+							</button>
+						</SignInButton>
+						<SignUpButton>
+							<button
+								className="rounded-full bg-brand-600 px-6 py-2.5 font-sans font-semibold text-sm text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-500 hover:shadow-[0_4px_15px_rgba(22,163,74,0.3)]"
+								type="button"
+							>
+								Sign Up
+							</button>
+						</SignUpButton>
+					</Show>
+					<Show when="signed-in">
+						<UserButton />
+					</Show>
 				</div>
 			</nav>
 
@@ -87,25 +103,8 @@ export default function LandingPage() {
 				</p>
 
 				{/* Reg plate input */}
-				<div className="mx-auto flex max-w-[520px] animate-rise items-stretch overflow-hidden rounded-2xl border-2 border-border bg-card shadow-[0_4px_20px_rgba(0,0,0,0.04),0_1px_3px_rgba(0,0,0,0.03)] backdrop-blur-[20px] transition-all duration-300 [animation-delay:0.3s] focus-within:border-brand-600/30 focus-within:shadow-[0_4px_30px_rgba(22,163,74,0.1),0_1px_3px_rgba(0,0,0,0.03)]">
-					<div className="flex flex-col items-center justify-center gap-0.5 rounded-l-2xl bg-[#FFD700] px-3 font-bold font-display text-black text-sm">
-						<Image alt="GB flag" height={20} src="/GB.svg" width={20} />
-						GB
-					</div>
-					<input
-						aria-label="Vehicle registration plate"
-						className="flex-1 border-none bg-transparent px-3 py-4.5 font-display font-semibold text-base text-text-primary uppercase tracking-wider outline-none placeholder:font-normal placeholder:text-text-tertiary placeholder:normal-case placeholder:tracking-normal sm:px-4 sm:tracking-widest"
-						maxLength={8}
-						placeholder="AB12 CDE"
-						type="text"
-					/>
-					<button
-						className="gradient-brand shrink-0 cursor-pointer whitespace-nowrap rounded-r-2xl px-4 font-sans font-semibold text-sm text-white transition-opacity duration-300 hover:opacity-90 sm:px-8"
-						type="button"
-					>
-						<p className="hidden md:block">Look Up</p>
-						<ArrowUpRightIcon className="size-6 md:hidden" />
-					</button>
+				<div className="animate-rise [animation-delay:0.3s]">
+					<RegSearchForm />
 				</div>
 			</section>
 
@@ -363,20 +362,8 @@ export default function LandingPage() {
 					</p>
 
 					{/* Inline CTA input */}
-					<div className="mx-auto mt-10 flex max-w-[480px] items-stretch overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-[0_0_60px_rgba(22,163,74,0.15)] backdrop-blur-md">
-						<input
-							aria-label="Vehicle registration plate"
-							className="min-w-0 flex-1 border-none bg-transparent px-5 py-4 font-display font-semibold text-base text-white uppercase tracking-wider outline-none placeholder:font-normal placeholder:text-white/30 placeholder:normal-case placeholder:tracking-normal"
-							maxLength={8}
-							placeholder="Enter reg plate..."
-							type="text"
-						/>
-						<button
-							className="shrink-0 cursor-pointer whitespace-nowrap bg-white px-6 font-bold font-sans text-brand-600 text-sm transition-all duration-300 hover:bg-brand-100 sm:px-8"
-							type="button"
-						>
-							Look Up Now
-						</button>
+					<div className="mt-10">
+						<RegSearchForm variant="dark" />
 					</div>
 
 					{/* Trust line */}
