@@ -4,7 +4,7 @@ import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { api } from "~/trpc/react";
+import { api, type RouterOutputs } from "~/trpc/react";
 
 export function VehicleLookup({
 	registration,
@@ -304,7 +304,11 @@ function SpecField({
 	);
 }
 
-type SpecsQueryResult = ReturnType<typeof api.spec.listByMakeAndYear.useQuery>;
+type SpecsList = RouterOutputs["spec"]["listByMakeAndYear"];
+type SpecsQueryResult = Omit<
+	ReturnType<typeof api.spec.listByMakeAndYear.useQuery>,
+	"data"
+> & { data: SpecsList | undefined };
 
 function TrimSelector({
 	make,
@@ -355,7 +359,11 @@ function TrimSelector({
 	);
 }
 
-type SpecByIdResult = ReturnType<typeof api.spec.getById.useQuery>;
+type SpecByIdData = RouterOutputs["spec"]["getById"];
+type SpecByIdResult = Omit<
+	ReturnType<typeof api.spec.getById.useQuery>,
+	"data"
+> & { data: SpecByIdData | undefined };
 
 function TrimSelectorBody({
 	make,
