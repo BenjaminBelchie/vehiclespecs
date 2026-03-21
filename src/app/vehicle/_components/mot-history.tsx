@@ -355,7 +355,7 @@ function MotTestCard({
 function MileageChart({ tests }: Readonly<{ tests: MotTest[] }>) {
   // Build chronological data points from tests that have an odometer reading.
   // The API returns tests newest-first, so we reverse for the chart.
-  const points = tests
+  const rawPoints = tests
     .slice()
     .reverse()
     .filter((t) => t.odometerResultType === "READ" && t.odometerValue != null)
@@ -371,12 +371,65 @@ function MileageChart({ tests }: Readonly<{ tests: MotTest[] }>) {
       };
     });
 
+  // Attach the mileage increase vs the previous data point
+  const points = rawPoints.map((p, i) => ({
+    ...p,
+    increase: i === 0 ? null : p.mileage - (rawPoints[i - 1]?.mileage ?? 0),
+  }));
+
   if (points.length < 2) return null;
 
   const unit = points[0]?.unit ?? "miles";
 
   const formatY = (value: number) =>
     value >= 1000 ? `${(value / 1000).toFixed(0)}k` : String(value);
+
+  function CustomTooltip({
+    active,
+    payload,
+    label,
+  }: {
+    active?: boolean;
+    payload?: { value: number; payload: { increase: number | null } }[];
+    label?: string;
+  }) {
+    if (!active || !payload?.length) return null;
+    const entry = payload[0];
+    const mileage = entry?.value;
+    const increase = entry?.payload?.increase;
+    return (
+      <div
+        style={{
+          background: "rgba(255,255,255,0.97)",
+          border: "1px solid rgba(0,0,0,0.08)",
+          borderRadius: "10px",
+          padding: "10px 14px",
+          fontSize: "12px",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+          minWidth: "140px",
+        }}
+      >
+        <p style={{ color: "#4b6358", fontWeight: 600, marginBottom: 4 }}>
+          {label}
+        </p>
+        <p style={{ color: "#14201a", fontWeight: 700 }}>
+          {mileage != null ? mileage.toLocaleString("en-GB") : "—"} {unit}
+        </p>
+        {increase != null && (
+          <p
+            style={{
+              color: increase >= 0 ? "#16a34a" : "#dc2626",
+              fontWeight: 600,
+              marginTop: 2,
+            }}
+          >
+            {increase >= 0 ? "+" : ""}
+            {increase.toLocaleString("en-GB")} {unit}
+          </p>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-2xl border border-border bg-surface p-5">
@@ -407,20 +460,7 @@ function MileageChart({ tests }: Readonly<{ tests: MotTest[] }>) {
             tickLine={false}
             width={36}
           />
-          <Tooltip
-            contentStyle={{
-              background: "rgba(255,255,255,0.95)",
-              border: "1px solid rgba(0,0,0,0.08)",
-              borderRadius: "10px",
-              fontSize: "12px",
-              boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
-            }}
-            formatter={(value) => [
-              `${Number(value).toLocaleString("en-GB")} ${unit}`,
-              "Mileage",
-            ]}
-            labelStyle={{ color: "#4b6358", fontWeight: 600 }}
-          />
+          <Tooltip content={<CustomTooltip />} />
           <Line
             activeDot={{
               r: 6,
