@@ -9,6 +9,11 @@ export const env = createEnv({
 	server: {
 		DATABASE_URL: z.string().url(),
 		DVLA_API_KEY: z.string(),
+		DVLA_MOT_HISTORY_CLIENT_ID: z.string(),
+		DVLA_MOT_HISTORY_CLIENT_SECRET: z.string(),
+		DVLA_MOT_HISTORY_API_KEY: z.string(),
+		DVLA_MOT_HISTORY_SCOPE_URL: z.string().url(),
+		DVLA_MOT_HISTORY_TOKEN_URL: z.string().url(),
 		NODE_ENV: z
 			.enum(["development", "test", "production"])
 			.default("development"),
@@ -30,6 +35,11 @@ export const env = createEnv({
 	runtimeEnv: {
 		DATABASE_URL: process.env.DATABASE_URL,
 		DVLA_API_KEY: process.env.DVLA_API_KEY,
+		DVLA_MOT_HISTORY_CLIENT_ID: process.env.DVLA_MOT_HISTORY_CLIENT_ID,
+		DVLA_MOT_HISTORY_CLIENT_SECRET: process.env.DVLA_MOT_HISTORY_CLIENT_SECRET,
+		DVLA_MOT_HISTORY_API_KEY: process.env.DVLA_MOT_HISTORY_API_KEY,
+		DVLA_MOT_HISTORY_SCOPE_URL: process.env.DVLA_MOT_HISTORY_SCOPE_URL,
+		DVLA_MOT_HISTORY_TOKEN_URL: process.env.DVLA_MOT_HISTORY_TOKEN_URL,
 		NODE_ENV: process.env.NODE_ENV,
 		// NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,
 	},

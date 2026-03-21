@@ -5,9 +5,9 @@ html {
 }
 
 @theme {
-	--font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif,
-		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
-		"Noto Color Emoji";
+	--font-sans:
+		var(--font-outfit), ui-sans-serif, system-ui, sans-serif,
+		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 	--font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
 
 	--color-brand-600: #16a34a;
@@ -98,11 +98,7 @@ html {
 .blob-1 {
 	width: 600px;
 	height: 600px;
-	background: radial-gradient(
-		circle,
-		rgba(22, 163, 74, 0.15),
-		transparent 70%
-	);
+	background: radial-gradient(circle, rgba(22, 163, 74, 0.15), transparent 70%);
 	top: -10%;
 	right: -5%;
 	animation: float 20s ease-in-out infinite;
@@ -124,11 +120,7 @@ html {
 .blob-3 {
 	width: 400px;
 	height: 400px;
-	background: radial-gradient(
-		circle,
-		rgba(34, 197, 94, 0.1),
-		transparent 70%
-	);
+	background: radial-gradient(circle, rgba(34, 197, 94, 0.1), transparent 70%);
 	top: 50%;
 	right: 20%;
 	animation: float 18s ease-in-out infinite 5s;

@@ -1,17 +1,17 @@
+import { relations } from "drizzle-orm";
 import {
-	pgTable,
+	boolean,
+	decimal,
+	index,
+	integer,
+	jsonb,
 	pgEnum,
+	pgTable,
 	serial,
 	text,
-	integer,
-	decimal,
-	boolean,
 	timestamp,
-	jsonb,
 	uniqueIndex,
-	index,
 } from "drizzle-orm/pg-core";
-import { relations } from "drizzle-orm";
 
 // ---------------------------------------------------------------------------
 // Enums
@@ -281,7 +281,7 @@ export const vehicleSpecsRelations = relations(vehicleSpecs, ({ many }) => ({
 // TypeScript types (inferred from schema)
 // ---------------------------------------------------------------------------
 
-import type { InferSelectModel, InferInsertModel } from "drizzle-orm";
+import type { InferInsertModel, InferSelectModel } from "drizzle-orm";
 
 export type VehicleSpec = InferSelectModel<typeof vehicleSpecs>;
 export type NewVehicleSpec = InferInsertModel<typeof vehicleSpecs>;

@@ -28,17 +28,8 @@
 				"url": {
 					"raw": "https://driver-vehicle-licensing.api.gov.uk/vehicle-enquiry/v1/vehicles",
 					"protocol": "https",
-					"host": [
-						"driver-vehicle-licensing",
-						"api",
-						"gov",
-						"uk"
-					],
-					"path": [
-						"vehicle-enquiry",
-						"v1",
-						"vehicles"
-					]
+					"host": ["driver-vehicle-licensing", "api", "gov", "uk"],
+					"path": ["vehicle-enquiry", "v1", "vehicles"]
 				}
 			},
 			"response": []
@@ -66,18 +57,8 @@
 				"url": {
 					"raw": "https://uat.driver-vehicle-licensing.api.gov.uk/vehicle-enquiry/v1/vehicles",
 					"protocol": "https",
-					"host": [
-						"uat",
-						"driver-vehicle-licensing",
-						"api",
-						"gov",
-						"uk"
-					],
-					"path": [
-						"vehicle-enquiry",
-						"v1",
-						"vehicles"
-					]
+					"host": ["uat", "driver-vehicle-licensing", "api", "gov", "uk"],
+					"path": ["vehicle-enquiry", "v1", "vehicles"]
 				}
 			},
 			"response": []

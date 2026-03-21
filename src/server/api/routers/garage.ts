@@ -1,10 +1,7 @@
 import { and, count, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 
-import {
-	authedProcedure,
-	createTRPCRouter,
-} from "~/server/api/trpc";
+import { authedProcedure, createTRPCRouter } from "~/server/api/trpc";
 import { savedCars } from "~/server/db/schema";
 
 export const garageRouter = createTRPCRouter({

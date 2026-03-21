@@ -1,718 +1,691 @@
 {
-  "id": "6c63200e-4c40-45a1-8a56-a9c8ceeb94bc",
-  "prevId": "00000000-0000-0000-0000-000000000000",
-  "version": "7",
-  "dialect": "postgresql",
-  "tables": {
-    "public.dvla_cache": {
-      "name": "dvla_cache",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "registration": {
-          "name": "registration",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "make": {
-          "name": "make",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "colour": {
-          "name": "colour",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "fuel_type": {
-          "name": "fuel_type",
-          "type": "fuel_type",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "engine_capacity": {
-          "name": "engine_capacity",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "year_of_manufacture": {
-          "name": "year_of_manufacture",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "month_of_first_registration": {
-          "name": "month_of_first_registration",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "tax_status": {
-          "name": "tax_status",
-          "type": "tax_status",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "tax_due_date": {
-          "name": "tax_due_date",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "mot_status": {
-          "name": "mot_status",
-          "type": "mot_status",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "mot_expiry_date": {
-          "name": "mot_expiry_date",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "co2_emissions": {
-          "name": "co2_emissions",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "euro_status": {
-          "name": "euro_status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "type_approval": {
-          "name": "type_approval",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "wheelplan": {
-          "name": "wheelplan",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "revenue_weight": {
-          "name": "revenue_weight",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "marked_for_export": {
-          "name": "marked_for_export",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false,
-          "default": false
-        },
-        "raw_response": {
-          "name": "raw_response",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "fetched_at": {
-          "name": "fetched_at",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "dvla_cache_registration_idx": {
-          "name": "dvla_cache_registration_idx",
-          "columns": [
-            {
-              "expression": "registration",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.mot_history_cache": {
-      "name": "mot_history_cache",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "registration": {
-          "name": "registration",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "tests": {
-          "name": "tests",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "fetched_at": {
-          "name": "fetched_at",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "mot_history_registration_idx": {
-          "name": "mot_history_registration_idx",
-          "columns": [
-            {
-              "expression": "registration",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.saved_cars": {
-      "name": "saved_cars",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "clerk_user_id": {
-          "name": "clerk_user_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "registration": {
-          "name": "registration",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "make_snapshot": {
-          "name": "make_snapshot",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "model_snapshot": {
-          "name": "model_snapshot",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "year_snapshot": {
-          "name": "year_snapshot",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "colour_snapshot": {
-          "name": "colour_snapshot",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "selected_spec_id": {
-          "name": "selected_spec_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "saved_at": {
-          "name": "saved_at",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "saved_cars_user_reg_idx": {
-          "name": "saved_cars_user_reg_idx",
-          "columns": [
-            {
-              "expression": "clerk_user_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "registration",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "saved_cars_user_idx": {
-          "name": "saved_cars_user_idx",
-          "columns": [
-            {
-              "expression": "clerk_user_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "saved_cars_selected_spec_id_vehicle_specs_id_fk": {
-          "name": "saved_cars_selected_spec_id_vehicle_specs_id_fk",
-          "tableFrom": "saved_cars",
-          "tableTo": "vehicle_specs",
-          "columnsFrom": [
-            "selected_spec_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.vehicle_specs": {
-      "name": "vehicle_specs",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "make": {
-          "name": "make",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "model": {
-          "name": "model",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "trim_name": {
-          "name": "trim_name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "year_from": {
-          "name": "year_from",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "year_to": {
-          "name": "year_to",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "body_style": {
-          "name": "body_style",
-          "type": "body_style",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "engine_description": {
-          "name": "engine_description",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "engine_cc": {
-          "name": "engine_cc",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "cylinders": {
-          "name": "cylinders",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "valves": {
-          "name": "valves",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "fuel_type": {
-          "name": "fuel_type",
-          "type": "fuel_type",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "transmission": {
-          "name": "transmission",
-          "type": "transmission",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "gears": {
-          "name": "gears",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "drivetrain": {
-          "name": "drivetrain",
-          "type": "drivetrain",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "doors": {
-          "name": "doors",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "seats": {
-          "name": "seats",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "power_bhp": {
-          "name": "power_bhp",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "torque_nm": {
-          "name": "torque_nm",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "zero_to_sixty": {
-          "name": "zero_to_sixty",
-          "type": "numeric(4, 2)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "top_speed_mph": {
-          "name": "top_speed_mph",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "combined_mpg": {
-          "name": "combined_mpg",
-          "type": "numeric(5, 2)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "co2_gkm": {
-          "name": "co2_gkm",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "euro_emissions_standard": {
-          "name": "euro_emissions_standard",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "fuel_capacity_litres": {
-          "name": "fuel_capacity_litres",
-          "type": "numeric(5, 2)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "length_mm": {
-          "name": "length_mm",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "width_mm": {
-          "name": "width_mm",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "wheelbase_mm": {
-          "name": "wheelbase_mm",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "turning_circle_m": {
-          "name": "turning_circle_m",
-          "type": "numeric(4, 2)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "kerb_weight_kg": {
-          "name": "kerb_weight_kg",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "luggage_space_litres": {
-          "name": "luggage_space_litres",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "braked_towing_weight_kg": {
-          "name": "braked_towing_weight_kg",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "unbraked_towing_weight_kg": {
-          "name": "unbraked_towing_weight_kg",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "insurance_group": {
-          "name": "insurance_group",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "annual_road_tax_gbp": {
-          "name": "annual_road_tax_gbp",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "price_when_new_gbp": {
-          "name": "price_when_new_gbp",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "standard_equipment": {
-          "name": "standard_equipment",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "optional_equipment": {
-          "name": "optional_equipment",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "vs_make_model_year_idx": {
-          "name": "vs_make_model_year_idx",
-          "columns": [
-            {
-              "expression": "make",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "model",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "year_from",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "year_to",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    }
-  },
-  "enums": {
-    "public.body_style": {
-      "name": "body_style",
-      "schema": "public",
-      "values": [
-        "HATCHBACK",
-        "SALOON",
-        "ESTATE",
-        "SUV",
-        "COUPE",
-        "CONVERTIBLE",
-        "MPV",
-        "PICKUP",
-        "VAN",
-        "OTHER"
-      ]
-    },
-    "public.drivetrain": {
-      "name": "drivetrain",
-      "schema": "public",
-      "values": [
-        "FWD",
-        "RWD",
-        "AWD",
-        "4WD"
-      ]
-    },
-    "public.fuel_type": {
-      "name": "fuel_type",
-      "schema": "public",
-      "values": [
-        "PETROL",
-        "DIESEL",
-        "ELECTRIC",
-        "HYBRID",
-        "MILD_HYBRID",
-        "PLUG_IN_HYBRID",
-        "HYDROGEN",
-        "OTHER"
-      ]
-    },
-    "public.mot_result": {
-      "name": "mot_result",
-      "schema": "public",
-      "values": [
-        "PASS",
-        "FAIL"
-      ]
-    },
-    "public.mot_status": {
-      "name": "mot_status",
-      "schema": "public",
-      "values": [
-        "VALID",
-        "NOT_VALID",
-        "NO_DETAILS_HELD",
-        "UNKNOWN"
-      ]
-    },
-    "public.tax_status": {
-      "name": "tax_status",
-      "schema": "public",
-      "values": [
-        "TAXED",
-        "UNTAXED",
-        "SORN",
-        "UNKNOWN"
-      ]
-    },
-    "public.transmission": {
-      "name": "transmission",
-      "schema": "public",
-      "values": [
-        "MANUAL",
-        "AUTOMATIC",
-        "SEMI_AUTOMATIC",
-        "CVT"
-      ]
-    }
-  },
-  "schemas": {},
-  "sequences": {},
-  "roles": {},
-  "policies": {},
-  "views": {},
-  "_meta": {
-    "columns": {},
-    "schemas": {},
-    "tables": {}
-  }
+	"id": "6c63200e-4c40-45a1-8a56-a9c8ceeb94bc",
+	"prevId": "00000000-0000-0000-0000-000000000000",
+	"version": "7",
+	"dialect": "postgresql",
+	"tables": {
+		"public.dvla_cache": {
+			"name": "dvla_cache",
+			"schema": "",
+			"columns": {
+				"id": {
+					"name": "id",
+					"type": "serial",
+					"primaryKey": true,
+					"notNull": true
+				},
+				"registration": {
+					"name": "registration",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"make": {
+					"name": "make",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"colour": {
+					"name": "colour",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"fuel_type": {
+					"name": "fuel_type",
+					"type": "fuel_type",
+					"typeSchema": "public",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"engine_capacity": {
+					"name": "engine_capacity",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"year_of_manufacture": {
+					"name": "year_of_manufacture",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"month_of_first_registration": {
+					"name": "month_of_first_registration",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"tax_status": {
+					"name": "tax_status",
+					"type": "tax_status",
+					"typeSchema": "public",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"tax_due_date": {
+					"name": "tax_due_date",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"mot_status": {
+					"name": "mot_status",
+					"type": "mot_status",
+					"typeSchema": "public",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"mot_expiry_date": {
+					"name": "mot_expiry_date",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"co2_emissions": {
+					"name": "co2_emissions",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"euro_status": {
+					"name": "euro_status",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"type_approval": {
+					"name": "type_approval",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"wheelplan": {
+					"name": "wheelplan",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"revenue_weight": {
+					"name": "revenue_weight",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"marked_for_export": {
+					"name": "marked_for_export",
+					"type": "boolean",
+					"primaryKey": false,
+					"notNull": false,
+					"default": false
+				},
+				"raw_response": {
+					"name": "raw_response",
+					"type": "jsonb",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"fetched_at": {
+					"name": "fetched_at",
+					"type": "timestamp",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				}
+			},
+			"indexes": {
+				"dvla_cache_registration_idx": {
+					"name": "dvla_cache_registration_idx",
+					"columns": [
+						{
+							"expression": "registration",
+							"isExpression": false,
+							"asc": true,
+							"nulls": "last"
+						}
+					],
+					"isUnique": true,
+					"concurrently": false,
+					"method": "btree",
+					"with": {}
+				}
+			},
+			"foreignKeys": {},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {},
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": false
+		},
+		"public.mot_history_cache": {
+			"name": "mot_history_cache",
+			"schema": "",
+			"columns": {
+				"id": {
+					"name": "id",
+					"type": "serial",
+					"primaryKey": true,
+					"notNull": true
+				},
+				"registration": {
+					"name": "registration",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"tests": {
+					"name": "tests",
+					"type": "jsonb",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"fetched_at": {
+					"name": "fetched_at",
+					"type": "timestamp",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				}
+			},
+			"indexes": {
+				"mot_history_registration_idx": {
+					"name": "mot_history_registration_idx",
+					"columns": [
+						{
+							"expression": "registration",
+							"isExpression": false,
+							"asc": true,
+							"nulls": "last"
+						}
+					],
+					"isUnique": true,
+					"concurrently": false,
+					"method": "btree",
+					"with": {}
+				}
+			},
+			"foreignKeys": {},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {},
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": false
+		},
+		"public.saved_cars": {
+			"name": "saved_cars",
+			"schema": "",
+			"columns": {
+				"id": {
+					"name": "id",
+					"type": "serial",
+					"primaryKey": true,
+					"notNull": true
+				},
+				"clerk_user_id": {
+					"name": "clerk_user_id",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"registration": {
+					"name": "registration",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"make_snapshot": {
+					"name": "make_snapshot",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"model_snapshot": {
+					"name": "model_snapshot",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"year_snapshot": {
+					"name": "year_snapshot",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"colour_snapshot": {
+					"name": "colour_snapshot",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"selected_spec_id": {
+					"name": "selected_spec_id",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"saved_at": {
+					"name": "saved_at",
+					"type": "timestamp",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				}
+			},
+			"indexes": {
+				"saved_cars_user_reg_idx": {
+					"name": "saved_cars_user_reg_idx",
+					"columns": [
+						{
+							"expression": "clerk_user_id",
+							"isExpression": false,
+							"asc": true,
+							"nulls": "last"
+						},
+						{
+							"expression": "registration",
+							"isExpression": false,
+							"asc": true,
+							"nulls": "last"
+						}
+					],
+					"isUnique": true,
+					"concurrently": false,
+					"method": "btree",
+					"with": {}
+				},
+				"saved_cars_user_idx": {
+					"name": "saved_cars_user_idx",
+					"columns": [
+						{
+							"expression": "clerk_user_id",
+							"isExpression": false,
+							"asc": true,
+							"nulls": "last"
+						}
+					],
+					"isUnique": false,
+					"concurrently": false,
+					"method": "btree",
+					"with": {}
+				}
+			},
+			"foreignKeys": {
+				"saved_cars_selected_spec_id_vehicle_specs_id_fk": {
+					"name": "saved_cars_selected_spec_id_vehicle_specs_id_fk",
+					"tableFrom": "saved_cars",
+					"tableTo": "vehicle_specs",
+					"columnsFrom": ["selected_spec_id"],
+					"columnsTo": ["id"],
+					"onDelete": "set null",
+					"onUpdate": "no action"
+				}
+			},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {},
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": false
+		},
+		"public.vehicle_specs": {
+			"name": "vehicle_specs",
+			"schema": "",
+			"columns": {
+				"id": {
+					"name": "id",
+					"type": "serial",
+					"primaryKey": true,
+					"notNull": true
+				},
+				"make": {
+					"name": "make",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"model": {
+					"name": "model",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"trim_name": {
+					"name": "trim_name",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"year_from": {
+					"name": "year_from",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": true
+				},
+				"year_to": {
+					"name": "year_to",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"body_style": {
+					"name": "body_style",
+					"type": "body_style",
+					"typeSchema": "public",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"engine_description": {
+					"name": "engine_description",
+					"type": "text",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"engine_cc": {
+					"name": "engine_cc",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"cylinders": {
+					"name": "cylinders",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"valves": {
+					"name": "valves",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"fuel_type": {
+					"name": "fuel_type",
+					"type": "fuel_type",
+					"typeSchema": "public",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"transmission": {
+					"name": "transmission",
+					"type": "transmission",
+					"typeSchema": "public",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"gears": {
+					"name": "gears",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"drivetrain": {
+					"name": "drivetrain",
+					"type": "drivetrain",
+					"typeSchema": "public",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"doors": {
+					"name": "doors",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"seats": {
+					"name": "seats",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"power_bhp": {
+					"name": "power_bhp",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"torque_nm": {
+					"name": "torque_nm",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"zero_to_sixty": {
+					"name": "zero_to_sixty",
+					"type": "numeric(4, 2)",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"top_speed_mph": {
+					"name": "top_speed_mph",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"combined_mpg": {
+					"name": "combined_mpg",
+					"type": "numeric(5, 2)",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"co2_gkm": {
+					"name": "co2_gkm",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"euro_emissions_standard": {
+					"name": "euro_emissions_standard",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"fuel_capacity_litres": {
+					"name": "fuel_capacity_litres",
+					"type": "numeric(5, 2)",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"length_mm": {
+					"name": "length_mm",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"width_mm": {
+					"name": "width_mm",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"wheelbase_mm": {
+					"name": "wheelbase_mm",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"turning_circle_m": {
+					"name": "turning_circle_m",
+					"type": "numeric(4, 2)",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"kerb_weight_kg": {
+					"name": "kerb_weight_kg",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"luggage_space_litres": {
+					"name": "luggage_space_litres",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"braked_towing_weight_kg": {
+					"name": "braked_towing_weight_kg",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"unbraked_towing_weight_kg": {
+					"name": "unbraked_towing_weight_kg",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"insurance_group": {
+					"name": "insurance_group",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"annual_road_tax_gbp": {
+					"name": "annual_road_tax_gbp",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"price_when_new_gbp": {
+					"name": "price_when_new_gbp",
+					"type": "integer",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"standard_equipment": {
+					"name": "standard_equipment",
+					"type": "jsonb",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"optional_equipment": {
+					"name": "optional_equipment",
+					"type": "jsonb",
+					"primaryKey": false,
+					"notNull": false
+				},
+				"created_at": {
+					"name": "created_at",
+					"type": "timestamp",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				},
+				"updated_at": {
+					"name": "updated_at",
+					"type": "timestamp",
+					"primaryKey": false,
+					"notNull": true,
+					"default": "now()"
+				}
+			},
+			"indexes": {
+				"vs_make_model_year_idx": {
+					"name": "vs_make_model_year_idx",
+					"columns": [
+						{
+							"expression": "make",
+							"isExpression": false,
+							"asc": true,
+							"nulls": "last"
+						},
+						{
+							"expression": "model",
+							"isExpression": false,
+							"asc": true,
+							"nulls": "last"
+						},
+						{
+							"expression": "year_from",
+							"isExpression": false,
+							"asc": true,
+							"nulls": "last"
+						},
+						{
+							"expression": "year_to",
+							"isExpression": false,
+							"asc": true,
+							"nulls": "last"
+						}
+					],
+					"isUnique": false,
+					"concurrently": false,
+					"method": "btree",
+					"with": {}
+				}
+			},
+			"foreignKeys": {},
+			"compositePrimaryKeys": {},
+			"uniqueConstraints": {},
+			"policies": {},
+			"checkConstraints": {},
+			"isRLSEnabled": false
+		}
+	},
+	"enums": {
+		"public.body_style": {
+			"name": "body_style",
+			"schema": "public",
+			"values": [
+				"HATCHBACK",
+				"SALOON",
+				"ESTATE",
+				"SUV",
+				"COUPE",
+				"CONVERTIBLE",
+				"MPV",
+				"PICKUP",
+				"VAN",
+				"OTHER"
+			]
+		},
+		"public.drivetrain": {
+			"name": "drivetrain",
+			"schema": "public",
+			"values": ["FWD", "RWD", "AWD", "4WD"]
+		},
+		"public.fuel_type": {
+			"name": "fuel_type",
+			"schema": "public",
+			"values": [
+				"PETROL",
+				"DIESEL",
+				"ELECTRIC",
+				"HYBRID",
+				"MILD_HYBRID",
+				"PLUG_IN_HYBRID",
+				"HYDROGEN",
+				"OTHER"
+			]
+		},
+		"public.mot_result": {
+			"name": "mot_result",
+			"schema": "public",
+			"values": ["PASS", "FAIL"]
+		},
+		"public.mot_status": {
+			"name": "mot_status",
+			"schema": "public",
+			"values": ["VALID", "NOT_VALID", "NO_DETAILS_HELD", "UNKNOWN"]
+		},
+		"public.tax_status": {
+			"name": "tax_status",
+			"schema": "public",
+			"values": ["TAXED", "UNTAXED", "SORN", "UNKNOWN"]
+		},
+		"public.transmission": {
+			"name": "transmission",
+			"schema": "public",
+			"values": ["MANUAL", "AUTOMATIC", "SEMI_AUTOMATIC", "CVT"]
+		}
+	},
+	"schemas": {},
+	"sequences": {},
+	"roles": {},
+	"policies": {},
+	"views": {},
+	"_meta": {
+		"columns": {},
+		"schemas": {},
+		"tables": {}
+	}
 }

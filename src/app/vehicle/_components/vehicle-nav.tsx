@@ -2,12 +2,8 @@
 
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
-import { api } from "~/trpc/react";
 
 export function VehicleNav() {
-  const garageCountQuery = api.garage.count.useQuery();
-  const count = garageCountQuery.data?.count ?? 0;
-
   return (
     <nav className="relative z-10 flex items-center justify-between px-6 py-6 lg:px-12">
       <Link

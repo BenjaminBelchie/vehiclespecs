@@ -2,7 +2,6 @@
 
 import { Show, SignInButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { api, type RouterOutputs } from "~/trpc/react";
 
 type SavedCarWithSpec = RouterOutputs["garage"]["list"][number];
@@ -10,8 +9,6 @@ type SavedCarWithSpec = RouterOutputs["garage"]["list"][number];
 export function GarageClient({
   initialCars,
 }: Readonly<{ initialCars: SavedCarWithSpec[] }>) {
-  const router = useRouter();
-
   const listQuery = api.garage.list.useQuery(undefined, {
     initialData: initialCars,
   });
@@ -90,7 +87,7 @@ export function GarageClient({
 
         {/* Empty state */}
         {cars.length === 0 && (
-          <div className="mx-auto max-w-md rounded-3xl border border-dashed border-border bg-card/60 px-8 py-16 text-center">
+          <div className="mx-auto max-w-md rounded-3xl border border-border border-dashed bg-card/60 px-8 py-16 text-center">
             <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl bg-brand-100">
               <svg
                 className="size-8 text-brand-600"
@@ -157,7 +154,7 @@ function GarageCard({
     .join(" ");
 
   return (
-    <div className="glass-card animate-rise flex flex-col rounded-2xl p-5">
+    <div className="glass-card flex animate-rise flex-col rounded-2xl p-5">
       {/* Header */}
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
@@ -165,7 +162,7 @@ function GarageCard({
             <span className="inline-block size-2 rounded-full bg-brand-500" />
             {car.registration}
           </div>
-          <h2 className="mt-2 font-display font-bold text-lg leading-tight">
+          <h2 className="mt-2 font-bold font-display text-lg leading-tight">
             {title || car.registration}
           </h2>
           {(car.colourSnapshot ?? car.yearSnapshot) && (
@@ -181,7 +178,7 @@ function GarageCard({
       {/* Spec pill */}
       {spec && (
         <div className="mb-4 rounded-xl bg-brand-100/40 px-3 py-2">
-          <p className="font-medium text-xs text-brand-600">
+          <p className="font-medium text-brand-600 text-xs">
             {spec.trimName}
             {spec.engineDescription ? ` · ${spec.engineDescription}` : ""}
           </p>

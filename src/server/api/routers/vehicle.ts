@@ -3,8 +3,8 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 
 import {
-	type DvlaVehicle,
 	DvlaApiError,
+	type DvlaVehicle,
 	lookupVehicle,
 } from "~/server/api/clients/dvla";
 import { createTRPCRouter, publicProcedure } from "~/server/api/trpc";
@@ -17,10 +17,7 @@ function normaliseReg(reg: string) {
 	return reg.replaceAll(/\s/g, "").toUpperCase();
 }
 
-async function cachedLookup(
-	db: typeof dbInstance,
-	registrationNumber: string,
-) {
+async function cachedLookup(db: typeof dbInstance, registrationNumber: string) {
 	const reg = normaliseReg(registrationNumber);
 
 	const cached = await db.query.dvlaCache.findFirst({
