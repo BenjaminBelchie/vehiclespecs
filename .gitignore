@@ -8,6 +8,9 @@
 # testing
 /coverage
 
+# Claude Docs
+/docs
+
 # database
 /prisma/db.sqlite
 /prisma/db.sqlite-journal
