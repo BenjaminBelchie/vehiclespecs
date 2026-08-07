@@ -2,6 +2,7 @@ import { and, desc, eq } from "drizzle-orm";
 
 import {
 	countSavedCars,
+	isCarSaved,
 	registrationInput,
 	saveCarInput,
 } from "~/server/api/services/garage";
@@ -57,19 +58,7 @@ export const garageRouter = createTRPCRouter({
 
 	isSaved: authedProcedure
 		.input(registrationInput)
-		.query(async ({ ctx, input }) => {
-			const reg = input.registration.replaceAll(/\s/g, "").toUpperCase();
-
-			const row = await ctx.db.query.savedCars.findFirst({
-				where: and(
-					eq(savedCars.clerkUserId, ctx.userId),
-					eq(savedCars.registration, reg),
-				),
-				columns: { id: true },
-			});
-
-			return { saved: !!row };
-		}),
+		.query(({ ctx, input }) => isCarSaved(ctx.db, ctx.userId, input)),
 
 	count: authedProcedure.query(({ ctx }) => countSavedCars(ctx.db, ctx.userId)),
 });

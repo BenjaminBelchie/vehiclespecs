@@ -1,4 +1,4 @@
-import { count, eq } from "drizzle-orm";
+import { and, count, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import type { Db } from "~/server/db";
@@ -20,6 +20,11 @@ export const registrationInput = z.object({
 export type SaveCarInput = z.infer<typeof saveCarInput>;
 export type RegistrationInput = z.infer<typeof registrationInput>;
 
+// Stored uppercased and unspaced, so "ab12 cde" and "AB12CDE" are the same car.
+function normaliseRegistration(registration: string) {
+	return registration.replaceAll(/\s/g, "").toUpperCase();
+}
+
 export async function countSavedCars(db: Db, userId: string) {
 	const [result] = await db
 		.select({ value: count() })
@@ -27,4 +32,22 @@ export async function countSavedCars(db: Db, userId: string) {
 		.where(eq(savedCars.clerkUserId, userId));
 
 	return { count: result?.value ?? 0 };
+}
+
+export async function isCarSaved(
+	db: Db,
+	userId: string,
+	input: RegistrationInput,
+) {
+	const registration = normaliseRegistration(input.registration);
+
+	const row = await db.query.savedCars.findFirst({
+		where: and(
+			eq(savedCars.clerkUserId, userId),
+			eq(savedCars.registration, registration),
+		),
+		columns: { id: true },
+	});
+
+	return { saved: !!row };
 }
