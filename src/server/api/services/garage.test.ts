@@ -4,6 +4,7 @@ import {
 	countSavedCars,
 	isCarSaved,
 	listSavedCars,
+	saveCar,
 } from "~/server/api/services/garage";
 import { savedCars, vehicleSpecs } from "~/server/db/schema";
 import { createTestDb, resetTestDb, type TestDb } from "~/test/db";
@@ -144,5 +145,71 @@ describe("listSavedCars", () => {
 		const rows = await listSavedCars(db, USER_A);
 
 		expect(rows[0]?.selectedSpec).toBeNull();
+	});
+});
+
+describe("saveCar", () => {
+	it("saves a car for the user", async () => {
+		await expect(
+			saveCar(db, USER_A, { registration: "AB12CDE" }),
+		).resolves.toEqual({ saved: true });
+
+		const rows = await db.query.savedCars.findMany();
+
+		expect(rows).toHaveLength(1);
+		expect(rows[0]?.clerkUserId).toBe(USER_A);
+	});
+
+	it("stores the registration normalised", async () => {
+		await saveCar(db, USER_A, { registration: " ab12 cde " });
+
+		const rows = await db.query.savedCars.findMany();
+
+		expect(rows[0]?.registration).toBe("AB12CDE");
+	});
+
+	it("persists the snapshot fields", async () => {
+		await saveCar(db, USER_A, {
+			registration: "AB12CDE",
+			makeSnapshot: "FORD",
+			modelSnapshot: "Focus",
+			yearSnapshot: 2018,
+			colourSnapshot: "Blue",
+		});
+
+		const rows = await db.query.savedCars.findMany();
+
+		expect(rows[0]?.makeSnapshot).toBe("FORD");
+		expect(rows[0]?.yearSnapshot).toBe(2018);
+	});
+
+	it("stores omitted snapshot fields as null", async () => {
+		await saveCar(db, USER_A, { registration: "AB12CDE" });
+
+		const rows = await db.query.savedCars.findMany();
+
+		expect(rows[0]?.makeSnapshot).toBeNull();
+		expect(rows[0]?.selectedSpecId).toBeNull();
+	});
+
+	it("is a silent no-op when the same car is saved twice", async () => {
+		await saveCar(db, USER_A, { registration: "AB12CDE" });
+
+		await expect(
+			saveCar(db, USER_A, { registration: "AB12CDE" }),
+		).resolves.toEqual({ saved: true });
+
+		const rows = await db.query.savedCars.findMany();
+
+		expect(rows).toHaveLength(1);
+	});
+
+	it("lets two users save the same registration", async () => {
+		await saveCar(db, USER_A, { registration: "AB12CDE" });
+		await saveCar(db, USER_B, { registration: "AB12CDE" });
+
+		const rows = await db.query.savedCars.findMany();
+
+		expect(rows).toHaveLength(2);
 	});
 });

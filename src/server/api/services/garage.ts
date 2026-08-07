@@ -59,3 +59,24 @@ export async function listSavedCars(db: Db, userId: string) {
 		with: { selectedSpec: true },
 	});
 }
+
+export async function saveCar(db: Db, userId: string, input: SaveCarInput) {
+	const registration = normaliseRegistration(input.registration);
+
+	await db
+		.insert(savedCars)
+		.values({
+			clerkUserId: userId,
+			registration,
+			makeSnapshot: input.makeSnapshot ?? null,
+			modelSnapshot: input.modelSnapshot ?? null,
+			yearSnapshot: input.yearSnapshot ?? null,
+			colourSnapshot: input.colourSnapshot ?? null,
+			selectedSpecId: input.selectedSpecId ?? null,
+		})
+		.onConflictDoNothing({
+			target: [savedCars.clerkUserId, savedCars.registration],
+		});
+
+	return { saved: true };
+}
