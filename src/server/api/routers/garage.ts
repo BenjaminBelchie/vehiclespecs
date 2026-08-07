@@ -1,8 +1,9 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 
 import {
 	countSavedCars,
 	isCarSaved,
+	listSavedCars,
 	registrationInput,
 	saveCarInput,
 } from "~/server/api/services/garage";
@@ -10,13 +11,7 @@ import { authedProcedure, createTRPCRouter } from "~/server/api/trpc";
 import { savedCars } from "~/server/db/schema";
 
 export const garageRouter = createTRPCRouter({
-	list: authedProcedure.query(async ({ ctx }) => {
-		return ctx.db.query.savedCars.findMany({
-			where: eq(savedCars.clerkUserId, ctx.userId),
-			orderBy: desc(savedCars.savedAt),
-			with: { selectedSpec: true },
-		});
-	}),
+	list: authedProcedure.query(({ ctx }) => listSavedCars(ctx.db, ctx.userId)),
 
 	save: authedProcedure.input(saveCarInput).mutation(async ({ ctx, input }) => {
 		const reg = input.registration.replaceAll(/\s/g, "").toUpperCase();

@@ -1,4 +1,4 @@
-import { and, count, eq } from "drizzle-orm";
+import { and, count, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import type { Db } from "~/server/db";
@@ -50,4 +50,12 @@ export async function isCarSaved(
 	});
 
 	return { saved: !!row };
+}
+
+export async function listSavedCars(db: Db, userId: string) {
+	return db.query.savedCars.findMany({
+		where: eq(savedCars.clerkUserId, userId),
+		orderBy: desc(savedCars.savedAt),
+		with: { selectedSpec: true },
+	});
 }
