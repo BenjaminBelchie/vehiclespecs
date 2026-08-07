@@ -80,3 +80,22 @@ export async function saveCar(db: Db, userId: string, input: SaveCarInput) {
 
 	return { saved: true };
 }
+
+export async function removeSavedCar(
+	db: Db,
+	userId: string,
+	input: RegistrationInput,
+) {
+	const registration = normaliseRegistration(input.registration);
+
+	await db
+		.delete(savedCars)
+		.where(
+			and(
+				eq(savedCars.clerkUserId, userId),
+				eq(savedCars.registration, registration),
+			),
+		);
+
+	return { saved: false };
+}

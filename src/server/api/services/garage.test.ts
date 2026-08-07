@@ -4,6 +4,7 @@ import {
 	countSavedCars,
 	isCarSaved,
 	listSavedCars,
+	removeSavedCar,
 	saveCar,
 } from "~/server/api/services/garage";
 import { savedCars, vehicleSpecs } from "~/server/db/schema";
@@ -211,5 +212,53 @@ describe("saveCar", () => {
 		const rows = await db.query.savedCars.findMany();
 
 		expect(rows).toHaveLength(2);
+	});
+});
+
+describe("removeSavedCar", () => {
+	it("removes the user's saved car", async () => {
+		await db
+			.insert(savedCars)
+			.values({ clerkUserId: USER_A, registration: "AB12CDE" });
+
+		await expect(
+			removeSavedCar(db, USER_A, { registration: "AB12CDE" }),
+		).resolves.toEqual({ saved: false });
+
+		const rows = await db.query.savedCars.findMany();
+
+		expect(rows).toHaveLength(0);
+	});
+
+	it("normalises the registration before deleting", async () => {
+		await db
+			.insert(savedCars)
+			.values({ clerkUserId: USER_A, registration: "AB12CDE" });
+
+		await removeSavedCar(db, USER_A, { registration: " ab12 cde " });
+
+		const rows = await db.query.savedCars.findMany();
+
+		expect(rows).toHaveLength(0);
+	});
+
+	it("leaves another user's identical registration untouched", async () => {
+		await db.insert(savedCars).values([
+			{ clerkUserId: USER_A, registration: "AB12CDE" },
+			{ clerkUserId: USER_B, registration: "AB12CDE" },
+		]);
+
+		await removeSavedCar(db, USER_A, { registration: "AB12CDE" });
+
+		const rows = await db.query.savedCars.findMany();
+
+		expect(rows).toHaveLength(1);
+		expect(rows[0]?.clerkUserId).toBe(USER_B);
+	});
+
+	it("does not throw when the car was never saved", async () => {
+		await expect(
+			removeSavedCar(db, USER_A, { registration: "AB12CDE" }),
+		).resolves.toEqual({ saved: false });
 	});
 });
