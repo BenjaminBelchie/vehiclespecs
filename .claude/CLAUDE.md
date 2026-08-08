@@ -26,7 +26,7 @@ All env vars are declared and validated in [src/env.js](src/env.js) — add new 
 - **Procedures:** `publicProcedure` for lookups, `authedProcedure` (guarantees `ctx.userId`) for anything garage-related.
 - **External responses are Zod-parsed** at the client boundary; the raw JSON is also stored in `dvla_cache.rawResponse`.
 - **Routes:** `/` (reg search) → `/vehicle?reg=XXX` (DVLA grid, MOT history, trim selector, save) and `/garage` (saved cars). Server pages are thin; the work happens in the colocated `"use client"` component.
-- **Services vs routers:** `garage` keeps its logic in [src/server/api/services/garage.ts](src/server/api/services/garage.ts) — plain functions taking `Db` first, with the Zod input schemas exported alongside, tested in isolation. The router only defines procedures and delegates. `vehicle`, `mot`, and `spec` still hold logic inline; move them to services when you next touch them.
+- **Services vs routers:** `garage` and `mot` keep their logic in [src/server/api/services/](src/server/api/services/) — plain functions taking `Db` first, with the Zod input schemas exported alongside, tested in isolation. The router only defines procedures and delegates. Services that call an external API take the client function as a trailing parameter defaulted to the real one, so tests inject a stub instead of mocking modules. `vehicle` and `spec` still hold logic inline; move them to services when you next touch them.
 
 ## Code comments
 
