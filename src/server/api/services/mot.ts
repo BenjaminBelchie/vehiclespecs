@@ -7,21 +7,15 @@ import {
 	MotApiError,
 	type MotResponse,
 } from "~/server/api/clients/mot";
+import {
+	normaliseRegistration,
+	registrationNumber,
+} from "~/server/api/services/registration";
 import type { Db } from "~/server/db";
 import { motHistoryCache } from "~/server/db/schema";
 
-// Stored uppercased and unspaced, so "ab12 cde" and "AB12CDE" are the same car.
-function normaliseRegistration(registration: string) {
-	return registration.replaceAll(/\s/g, "").toUpperCase();
-}
-
-// Length is checked after normalising, so a spaced-out plate isn't rejected for
-// being too long.
 export const motHistoryInput = z.object({
-	registrationNumber: z
-		.string()
-		.transform(normaliseRegistration)
-		.pipe(z.string().min(1).max(8)),
+	registrationNumber,
 });
 
 export type MotHistoryInput = z.infer<typeof motHistoryInput>;
