@@ -10,7 +10,7 @@ import {
 	saveCarInput,
 } from "~/server/api/services/garage";
 import { savedCars, vehicleSpecs } from "~/server/db/schema";
-import { createTestDb, resetTestDb, type TestDb } from "~/test/db";
+import { createTestDb, resetTestDb, type TestDb } from "~~/support/db";
 
 const USER_A = "user_aaa";
 const USER_B = "user_bbb";

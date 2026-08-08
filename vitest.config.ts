@@ -6,9 +6,32 @@ export default defineConfig({
 	},
 	test: {
 		environment: "node",
-		include: ["src/**/*.test.ts"],
-		// Services import the API clients, which import ~/env. Tests never call out,
-		// so they run without real credentials.
-		env: { SKIP_ENV_VALIDATION: "1" },
+		include: ["tests/**/*.test.ts"],
+		// Services and clients import ~/env. Tests never call out, so these are
+		// placeholders — but they must be present and URL-shaped, because the
+		// client tests assert on the URLs and headers built from them.
+		env: {
+			SKIP_ENV_VALIDATION: "1",
+			DATABASE_URL: "postgresql://test:test@localhost:5432/test",
+			DVLA_API_KEY: "test-dvla-api-key",
+			DVLA_MOT_HISTORY_CLIENT_ID: "test-client-id",
+			DVLA_MOT_HISTORY_CLIENT_SECRET: "test-client-secret",
+			DVLA_MOT_HISTORY_API_KEY: "test-mot-api-key",
+			DVLA_MOT_HISTORY_SCOPE_URL: "https://tapi.dvsa.gov.uk/.default",
+			DVLA_MOT_HISTORY_TOKEN_URL: "https://login.test/token",
+		},
+		coverage: {
+			provider: "v8",
+			reporter: ["text", "html"],
+			include: ["src/**"],
+			// Wiring with no branching logic of its own. Components stay in the
+			// report while still uncovered, so the number reflects reality.
+			exclude: [
+				"src/env.js",
+				"src/middleware.ts",
+				"src/server/db/index.ts",
+				"src/trpc/**",
+			],
+		},
 	},
 });
