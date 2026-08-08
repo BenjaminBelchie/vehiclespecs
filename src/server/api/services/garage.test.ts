@@ -4,8 +4,10 @@ import {
 	countSavedCars,
 	isCarSaved,
 	listSavedCars,
+	registrationInput,
 	removeSavedCar,
 	saveCar,
+	saveCarInput,
 } from "~/server/api/services/garage";
 import { savedCars, vehicleSpecs } from "~/server/db/schema";
 import { createTestDb, resetTestDb, type TestDb } from "~/test/db";
@@ -21,6 +23,32 @@ beforeAll(async () => {
 
 beforeEach(async () => {
 	await resetTestDb(db);
+});
+
+describe("input schemas", () => {
+	it("normalises the registration a car is saved under", () => {
+		expect(
+			saveCarInput.parse({ registration: " ab12 cde ", makeSnapshot: "FORD" }),
+		).toMatchObject({ registration: "AB12CDE" });
+	});
+
+	it("normalises the registration on the lookup inputs", () => {
+		expect(registrationInput.parse({ registration: "ab12 cde" })).toEqual({
+			registration: "AB12CDE",
+		});
+	});
+
+	it("accepts a spaced plate that is only too long before normalising", () => {
+		expect(
+			registrationInput.safeParse({ registration: "AB12 CDE" }).success,
+		).toBe(true);
+	});
+
+	it("rejects a registration that is empty once normalised", () => {
+		expect(registrationInput.safeParse({ registration: "   " }).success).toBe(
+			false,
+		);
+	});
 });
 
 describe("countSavedCars", () => {

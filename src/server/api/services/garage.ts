@@ -1,12 +1,15 @@
 import { and, count, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 
-import { normaliseRegistration } from "~/server/api/services/registration";
+import {
+	normaliseRegistration,
+	registrationNumber,
+} from "~/server/api/services/registration";
 import type { Db } from "~/server/db";
 import { savedCars } from "~/server/db/schema";
 
 export const saveCarInput = z.object({
-	registration: z.string().min(1).max(8),
+	registration: registrationNumber,
 	makeSnapshot: z.string().nullish(),
 	modelSnapshot: z.string().nullish(),
 	yearSnapshot: z.number().int().nullish(),
@@ -15,7 +18,7 @@ export const saveCarInput = z.object({
 });
 
 export const registrationInput = z.object({
-	registration: z.string().min(1).max(8),
+	registration: registrationNumber,
 });
 
 export type SaveCarInput = z.infer<typeof saveCarInput>;

@@ -311,6 +311,17 @@ describe("compareVehicles", () => {
 		expect(fetcher).toHaveBeenCalledWith("XY34ZZZ");
 	});
 
+	it("looks a registration up once when compared with itself", async () => {
+		const vehicle = dvlaVehicle();
+		const fetcher = fetcherReturning(vehicle);
+
+		await expect(
+			compareVehicles(db, { reg1: REG, reg2: " ab12 cde " }, fetcher),
+		).resolves.toEqual({ vehicle1: vehicle, vehicle2: vehicle });
+
+		expect(fetcher).toHaveBeenCalledTimes(1);
+	});
+
 	it("fails the comparison when either lookup fails", async () => {
 		const fetcher = fetcherThrowing(new DvlaApiError(404, "Vehicle not found"));
 

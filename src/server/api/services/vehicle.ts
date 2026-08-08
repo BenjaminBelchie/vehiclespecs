@@ -106,6 +106,18 @@ export async function compareVehicles(
 	input: CompareVehiclesInput,
 	fetchVehicle: VehicleFetcher = lookupVehicle,
 ) {
+	// Both lookups start before either can populate the cache, so comparing a
+	// registration with itself would otherwise call DVLA twice for it.
+	if (normaliseRegistration(input.reg1) === normaliseRegistration(input.reg2)) {
+		const vehicle = await getCachedVehicle(
+			db,
+			{ registrationNumber: input.reg1 },
+			fetchVehicle,
+		);
+
+		return { vehicle1: vehicle, vehicle2: vehicle };
+	}
+
 	const [vehicle1, vehicle2] = await Promise.all([
 		getCachedVehicle(db, { registrationNumber: input.reg1 }, fetchVehicle),
 		getCachedVehicle(db, { registrationNumber: input.reg2 }, fetchVehicle),

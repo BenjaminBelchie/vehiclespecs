@@ -1,5 +1,5 @@
 import { TRPCError } from "@trpc/server";
-import { and, eq, gte, ilike, isNull, lte, or } from "drizzle-orm";
+import { and, eq, gte, isNull, lte, or, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import type { Db } from "~/server/db";
@@ -23,7 +23,9 @@ export function listSpecsByMakeAndYear(db: Db, input: ListByMakeAndYearInput) {
 		.from(vehicleSpecs)
 		.where(
 			and(
-				ilike(vehicleSpecs.make, input.make),
+				// Compared with lower() rather than ilike, so a make containing % or _
+				// stays a literal instead of a LIKE pattern.
+				sql`lower(${vehicleSpecs.make}) = lower(${input.make})`,
 				lte(vehicleSpecs.yearFrom, input.year),
 				// A null yearTo means the trim is still in production.
 				or(gte(vehicleSpecs.yearTo, input.year), isNull(vehicleSpecs.yearTo)),

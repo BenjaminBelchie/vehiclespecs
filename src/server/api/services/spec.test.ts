@@ -95,6 +95,17 @@ describe("listSpecsByMakeAndYear", () => {
 		).resolves.toHaveLength(1);
 	});
 
+	it("treats LIKE metacharacters in the make as literals", async () => {
+		await seedSpec();
+
+		await expect(
+			listSpecsByMakeAndYear(db, { make: "%", year: 2019 }),
+		).resolves.toEqual([]);
+		await expect(
+			listSpecsByMakeAndYear(db, { make: "FOR_", year: 2019 }),
+		).resolves.toEqual([]);
+	});
+
 	it("excludes other makes", async () => {
 		await seedSpec({ make: "VAUXHALL" });
 
