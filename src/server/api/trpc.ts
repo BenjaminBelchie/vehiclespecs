@@ -12,7 +12,12 @@ import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import { ZodError } from "zod";
 
-import { db } from "~/server/db";
+import { env } from "~/env";
+import { type Db, db } from "~/server/db";
+
+// Typed as the widened Db interface rather than the concrete postgres-js client,
+// so a test can supply the PGlite database.
+const contextDb: Db = db;
 
 /**
  * 1. CONTEXT
@@ -29,7 +34,7 @@ import { db } from "~/server/db";
 export const createTRPCContext = async (opts: { headers: Headers }) => {
 	const { userId } = await auth();
 	return {
-		db,
+		db: contextDb,
 		userId,
 		...opts,
 	};
@@ -44,6 +49,9 @@ export const createTRPCContext = async (opts: { headers: Headers }) => {
  */
 const t = initTRPC.context<typeof createTRPCContext>().create({
 	transformer: superjson,
+	// The artificial delay in timingMiddleware is for local development only.
+	// The default would also treat the test environment as dev.
+	isDev: env.NODE_ENV === "development",
 	errorFormatter({ shape, error }) {
 		return {
 			...shape,
