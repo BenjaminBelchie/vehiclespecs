@@ -13,7 +13,7 @@ export type FetchMock = ReturnType<typeof stubFetch>;
 export function stubFetch(...responses: QueuedResponse[]) {
 	const queue = [...responses];
 
-	const mock = vi.fn((input: unknown, init?: RequestInit) => {
+	const mock = vi.fn((input: unknown, _init?: RequestInit) => {
 		const next = queue.shift();
 		if (!next) {
 			throw new Error(
