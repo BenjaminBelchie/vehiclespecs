@@ -176,13 +176,25 @@ describe("buildMileagePoints", () => {
 
 	it("labels each point with the month and year", () => {
 		const points = buildMileagePoints([
-			dvsaTest({ completedDate: "2024-03-14" }),
-			dvsaTest({ completedDate: "2023-11-02" }),
+			dvsaTest({ completedDate: "2024-03-14T10:22:00.000Z" }),
+			dvsaTest({ completedDate: "2023-11-02T14:30:00.000Z" }),
 		]);
 
 		expect(points.map((point) => point.label)).toEqual([
 			"Nov 2023",
 			"Mar 2024",
+		]);
+	});
+
+	it("formats timestamp labels using UTC components without timezone shift", () => {
+		const points = buildMileagePoints([
+			dvsaTest({ completedDate: "2024-02-01T00:01:00.000Z" }),
+			dvsaTest({ completedDate: "2024-01-31T23:59:00.000Z" }),
+		]);
+
+		expect(points.map((point) => point.label)).toEqual([
+			"Jan 2024",
+			"Feb 2024",
 		]);
 	});
 

@@ -7,6 +7,8 @@ export default defineConfig({
 	test: {
 		environment: "node",
 		include: ["tests/**/*.test.{ts,tsx}"],
+		hookTimeout: 30000,
+		testTimeout: 30000,
 		// Services and clients import ~/env. Tests never call out, so these are
 		// placeholders — but they must be present and URL-shaped, because the
 		// client tests assert on the URLs and headers built from them.

@@ -48,4 +48,4 @@ npm test            # vitest run
 npm run build       # next build — catches RSC/client boundary errors
 ```
 
-Tests live in a top-level [tests/](tests/) tree mirroring `src/`, imported via the `~~/*` alias — see [tests/support/db.ts](tests/support/db.ts) for the Vitest/PGlite setup (in-process Postgres, no Docker). Run `npm run test:coverage` for a coverage report. Schema changes also need `npm run db:generate` (writes a migration to [drizzle/](drizzle/)) then `npm run db:push` or `npm run db:migrate`.
+Tests live in a top-level [tests/](tests/) tree mirroring `src/`. Test files import from `src/` using the `~/*` alias; test-support utilities under `tests/support/` are imported via `~~/*` — see [tests/support/db.ts](tests/support/db.ts) for the Vitest/PGlite setup (in-process Postgres, no Docker). Run `npm run test:coverage` for a coverage report. Schema changes also need `npm run db:generate` (writes a migration to [drizzle/](drizzle/)) then `npm run db:push` or `npm run db:migrate`.

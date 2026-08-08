@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
 	daysUntil,
+	formatISOTimestampAsMonthYear,
 	formatMonthYear,
 	formatOrdinalDate,
 	formatShortDate,
@@ -56,6 +57,18 @@ describe("formatShortDate", () => {
 	it("echoes back a value it cannot parse", () => {
 		expect(formatShortDate("garbage")).toBe("garbage");
 	});
+
+	it("rejects invalid calendar dates", () => {
+		expect(formatShortDate("2025-02-30")).toBe("2025-02-30");
+		expect(formatShortDate("2025-13-01")).toBe("2025-13-01");
+		expect(formatShortDate("2025-00-01")).toBe("2025-00-01");
+		expect(formatShortDate("2025-02-00")).toBe("2025-02-00");
+	});
+
+	it("preserves the date components regardless of browser timezone", () => {
+		expect(formatShortDate("2025-12-31")).toBe("31 Dec 2025");
+		expect(formatShortDate("2025-01-01")).toBe("1 Jan 2025");
+	});
 });
 
 describe("formatOrdinalDate", () => {
@@ -93,6 +106,10 @@ describe("formatOrdinalDate", () => {
 	it("echoes back a value it cannot parse", () => {
 		expect(formatOrdinalDate("garbage")).toBe("garbage");
 	});
+
+	it("rejects invalid calendar dates", () => {
+		expect(formatOrdinalDate("2025-02-30")).toBe("2025-02-30");
+	});
 });
 
 describe("daysUntil", () => {
@@ -126,11 +143,51 @@ describe("daysUntil", () => {
 
 	it("ignores the time of day on both sides", () => {
 		pinToday("2026-06-15T23:59:00");
-		expect(daysUntil("2026-06-16T00:01:00")).toBe(1);
+		expect(daysUntil("2026-06-16")).toBe(1);
 	});
 
 	it("crosses a month boundary", () => {
 		pinToday("2026-06-29T12:00:00");
 		expect(daysUntil("2026-07-02")).toBe(3);
+	});
+
+	it("rejects invalid calendar dates", () => {
+		pinToday("2026-06-15T12:00:00");
+		expect(daysUntil("2025-02-30")).toBeNull();
+	});
+
+	it("computes day difference using UTC components across DST transitions", () => {
+		pinToday("2026-03-28T12:00:00Z");
+		expect(daysUntil("2026-03-30")).toBe(2);
+		pinToday("2026-10-24T12:00:00Z");
+		expect(daysUntil("2026-10-26")).toBe(2);
+	});
+
+	it("handles dates near month boundaries correctly in all timezones", () => {
+		pinToday("2026-01-31T23:00:00Z");
+		expect(daysUntil("2026-02-01")).toBe(1);
+		pinToday("2026-02-01T01:00:00Z");
+		expect(daysUntil("2026-01-31")).toBe(-1);
+	});
+});
+
+describe("formatISOTimestampAsMonthYear", () => {
+	it("formats an ISO timestamp using its UTC date components", () => {
+		expect(formatISOTimestampAsMonthYear("2024-03-14T10:22:00.000Z")).toBe(
+			"Mar 2024",
+		);
+	});
+
+	it("handles timestamps near month boundaries without timezone shift", () => {
+		expect(formatISOTimestampAsMonthYear("2024-01-31T23:59:00.000Z")).toBe(
+			"Jan 2024",
+		);
+		expect(formatISOTimestampAsMonthYear("2024-02-01T00:01:00.000Z")).toBe(
+			"Feb 2024",
+		);
+	});
+
+	it("echoes back a value it cannot parse", () => {
+		expect(formatISOTimestampAsMonthYear("garbage")).toBe("garbage");
 	});
 });

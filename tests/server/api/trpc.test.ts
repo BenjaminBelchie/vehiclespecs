@@ -2,6 +2,7 @@ import { auth } from "@clerk/nextjs/server";
 import { describe, expect, it, vi } from "vitest";
 
 import { createTRPCContext } from "~/server/api/trpc";
+import { createTestDb } from "~~/support/db";
 
 vi.mock("@clerk/nextjs/server", () => ({
 	auth: vi.fn(),
@@ -47,5 +48,16 @@ describe("createTRPCContext", () => {
 		const ctx = await createTRPCContext({ headers: new Headers() });
 
 		expect(ctx.db).toBeDefined();
+	});
+
+	it("accepts an optional database override", async () => {
+		vi.mocked(auth).mockResolvedValue({ userId: null } as Awaited<
+			ReturnType<typeof auth>
+		>);
+		const testDb = await createTestDb();
+
+		const ctx = await createTRPCContext({ headers: new Headers(), db: testDb });
+
+		expect(ctx.db).toBe(testDb);
 	});
 });

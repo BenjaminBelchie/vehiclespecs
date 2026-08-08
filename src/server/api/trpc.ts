@@ -15,10 +15,6 @@ import { ZodError } from "zod";
 import { env } from "~/env";
 import { type Db, db } from "~/server/db";
 
-// Typed as the widened Db interface rather than the concrete postgres-js client,
-// so a test can supply the PGlite database.
-const contextDb: Db = db;
-
 /**
  * 1. CONTEXT
  *
@@ -31,12 +27,15 @@ const contextDb: Db = db;
  *
  * @see https://trpc.io/docs/server/context
  */
-export const createTRPCContext = async (opts: { headers: Headers }) => {
+export const createTRPCContext = async (opts: {
+	headers: Headers;
+	db?: Db;
+}) => {
 	const { userId } = await auth();
 	return {
-		db: contextDb,
+		db: opts.db ?? db,
 		userId,
-		...opts,
+		headers: opts.headers,
 	};
 };
 

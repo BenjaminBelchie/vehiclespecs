@@ -1,3 +1,4 @@
+import { formatISOTimestampAsMonthYear } from "~/lib/dates";
 import type { Defect, MotApiTest } from "~/server/api/clients/mot";
 
 const SEVERITY_ORDER = [
@@ -74,10 +75,7 @@ export function buildMileagePoints(tests: MotApiTest[]): MileagePoint[] {
 				test.odometerResultType === "READ" && test.odometerValue != null,
 		)
 		.map((test) => ({
-			label: new Date(test.completedDate).toLocaleDateString("en-GB", {
-				month: "short",
-				year: "numeric",
-			}),
+			label: formatISOTimestampAsMonthYear(test.completedDate),
 			mileage: Number(test.odometerValue),
 			unit: test.odometerUnit === "KM" ? ("km" as const) : ("miles" as const),
 		}));
