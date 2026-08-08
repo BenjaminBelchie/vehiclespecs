@@ -113,10 +113,15 @@ describe("access token", () => {
 	});
 
 	it("rejects a token response with no expiry", async () => {
-		stubFetch({ body: { access_token: "test-access-token" } });
+		stubFetch(
+			{ body: { access_token: "test-access-token" } },
+			{ body: motPayload() },
+		);
 		const { getMotHistory } = await freshClient();
 
-		await expect(getMotHistory("AB12CDE")).rejects.toThrow();
+		await expect(getMotHistory("AB12CDE")).rejects.toMatchObject({
+			name: "ZodError",
+		});
 	});
 });
 
