@@ -1,8 +1,11 @@
 "use client";
 
+import {
+	motStatusVariant,
+	type StatusVariant,
+	taxStatusVariant,
+} from "~/app/vehicle/_components/status-cards.helpers";
 import { daysUntil, formatOrdinalDate } from "~/lib/dates";
-
-type StatusVariant = "green" | "yellow" | "red";
 
 const statusStyles: Record<
 	StatusVariant,
@@ -107,14 +110,7 @@ export function TaxStatusCard({
 	taxStatus,
 	taxDueDate,
 }: Readonly<{ taxStatus?: string | null; taxDueDate?: string | null }>) {
-	const days = daysUntil(taxDueDate);
-
-	let variant: StatusVariant = "red";
-	if (taxStatus === "Taxed") {
-		variant = days !== null && days <= 30 ? "yellow" : "green";
-	} else if (taxStatus === "SORN") {
-		variant = "yellow";
-	}
+	const variant = taxStatusVariant(taxStatus, taxDueDate);
 
 	return (
 		<StatusCard
@@ -143,12 +139,7 @@ export function MotStatusCard({
 	motStatus,
 	motExpiryDate,
 }: Readonly<{ motStatus?: string | null; motExpiryDate?: string | null }>) {
-	const days = daysUntil(motExpiryDate);
-
-	let variant: StatusVariant = "red";
-	if (motStatus === "Valid") {
-		variant = days !== null && days <= 30 ? "yellow" : "green";
-	}
+	const variant = motStatusVariant(motStatus, motExpiryDate);
 
 	return (
 		<StatusCard
