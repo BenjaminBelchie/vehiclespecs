@@ -1,6 +1,7 @@
 import { and, count, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 
+import { normaliseRegistration } from "~/server/api/services/registration";
 import type { Db } from "~/server/db";
 import { savedCars } from "~/server/db/schema";
 
@@ -19,11 +20,6 @@ export const registrationInput = z.object({
 
 export type SaveCarInput = z.infer<typeof saveCarInput>;
 export type RegistrationInput = z.infer<typeof registrationInput>;
-
-// Stored uppercased and unspaced, so "ab12 cde" and "AB12CDE" are the same car.
-function normaliseRegistration(registration: string) {
-	return registration.replaceAll(/\s/g, "").toUpperCase();
-}
 
 export async function countSavedCars(db: Db, userId: string) {
 	const [result] = await db

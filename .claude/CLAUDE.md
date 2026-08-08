@@ -21,12 +21,12 @@ All env vars are declared and validated in [src/env.js](src/env.js) — add new 
 
 ## Architecture
 
-- **Data flow:** client component → tRPC hook (`~/trpc/react`) → router in [src/server/api/routers/](src/server/api/routers/) → cache check in Postgres → external API on miss → upsert cache. Both cached lookups share the same shape (normalise reg → check `fetchedAt` age → fetch → `onConflictDoUpdate`), owned by the `mot` service and still inline in the `vehicle` router.
-- **Registrations are always normalised** (whitespace stripped, uppercased) before any cache read/write or API call.
+- **Data flow:** client component → tRPC hook (`~/trpc/react`) → router in [src/server/api/routers/](src/server/api/routers/) → service in [src/server/api/services/](src/server/api/services/) → cache check in Postgres → external API on miss → upsert cache. The `vehicle` and `mot` services share the same cached-lookup shape (normalise reg → check `fetchedAt` age → fetch → `onConflictDoUpdate`).
+- **Registrations are always normalised** (whitespace stripped, uppercased) before any cache read/write or API call — via [services/registration.ts](src/server/api/services/registration.ts), which also exports the `registrationNumber` input schema that normalises before checking length.
 - **Procedures:** `publicProcedure` for lookups, `authedProcedure` (guarantees `ctx.userId`) for anything garage-related.
 - **External responses are Zod-parsed** at the client boundary; the raw JSON is also stored in `dvla_cache.rawResponse`.
 - **Routes:** `/` (reg search) → `/vehicle?reg=XXX` (DVLA grid, MOT history, trim selector, save) and `/garage` (saved cars). Server pages are thin; the work happens in the colocated `"use client"` component.
-- **Services vs routers:** `garage` and `mot` keep their logic in [src/server/api/services/](src/server/api/services/) — plain functions taking `Db` first, with the Zod input schemas exported alongside, tested in isolation. The router only defines procedures and delegates. Services that call an external API take the client function as a trailing parameter defaulted to the real one, so tests inject a stub instead of mocking modules. `vehicle` and `spec` still hold logic inline; move them to services when you next touch them.
+- **Services vs routers:** every router's logic lives in [src/server/api/services/](src/server/api/services/) — plain functions taking `Db` first, with the Zod input schemas exported alongside, tested in isolation. Routers only define procedures and delegate; keep them that way. Services that call an external API take the client function as a trailing parameter defaulted to the real one, so tests inject a stub instead of mocking modules.
 
 ## Code comments
 

@@ -13,7 +13,8 @@ import {
 	uniqueIndex,
 } from "drizzle-orm/pg-core";
 
-// Type-only, so the schema stays free of the client's runtime env dependency.
+// Type-only, so the schema stays free of the clients' runtime env dependency.
+import type { DvlaVehicle } from "~/server/api/clients/dvla";
 import type { MotResponse } from "~/server/api/clients/mot";
 
 // ---------------------------------------------------------------------------
@@ -191,7 +192,7 @@ export const dvlaCache = pgTable(
 		markedForExport: boolean("marked_for_export").default(false),
 
 		// Full raw API response — future-proofs against new fields
-		rawResponse: jsonb("raw_response").notNull(),
+		rawResponse: jsonb("raw_response").$type<DvlaVehicle>().notNull(),
 
 		fetchedAt: timestamp("fetched_at").defaultNow().notNull(),
 	},
