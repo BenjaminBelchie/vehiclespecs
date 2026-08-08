@@ -10,40 +10,21 @@ import {
 	XAxis,
 	YAxis,
 } from "recharts";
+import {
+	buildMileagePoints,
+	countAdvisories,
+	countCritical,
+	type DefectType,
+	getDefects,
+	groupDefectsBySeverity,
+	summariseTests,
+} from "~/app/vehicle/_components/mot-history.helpers";
 import { formatShortDate } from "~/lib/dates";
+import type { Defect, MotApiTest } from "~/server/api/clients/mot";
 import type { RouterOutputs } from "~/trpc/react";
 
 type MotData = RouterOutputs["mot"]["getHistory"];
-type MotTest = NonNullable<NonNullable<MotData>["motTests"]>[number];
-type Defect = NonNullable<
-	Extract<MotTest, { dataSource: "DVSA" }>["defects"]
->[number];
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
-
-function getDefects(
-	test: MotTest,
-): NonNullable<Extract<MotTest, { dataSource: "DVSA" }>["defects"]> {
-	if ("defects" in test && Array.isArray(test.defects)) {
-		return test.defects as Defect[];
-	}
-	return [];
-}
-
-const SEVERITY_ORDER = [
-	"DANGEROUS",
-	"FAIL",
-	"MAJOR",
-	"MINOR",
-	"ADVISORY",
-	"NON SPECIFIC",
-	"USER ENTERED",
-	"SYSTEM GENERATED",
-] as const;
-
-type DefectType = (typeof SEVERITY_ORDER)[number];
+type MotTest = MotApiTest;
 
 const severityStyles: Record<
 	DefectType,
@@ -129,24 +110,13 @@ function RecallBanner({
 }
 
 function DefectList({ defects }: Readonly<{ defects: Defect[] }>) {
-	if (defects.length === 0) return null;
-
-	// Group by severity in display order
-	const grouped = SEVERITY_ORDER.reduce<Record<string, Defect[]>>(
-		(acc, severity) => {
-			const items = defects.filter((d) => d.type === severity);
-			if (items.length > 0) acc[severity] = items;
-			return acc;
-		},
-		{},
-	);
+	const groups = groupDefectsBySeverity(defects);
+	if (groups.length === 0) return null;
 
 	return (
 		<div className="mt-3 space-y-2">
-			{Object.entries(grouped).map(([severity, items]) => {
-				const style =
-					severityStyles[severity as DefectType] ??
-					severityStyles["NON SPECIFIC"];
+			{groups.map(({ severity, defects: items }) => {
+				const style = severityStyles[severity];
 				return (
 					<div key={severity}>
 						<div className="mb-1 flex items-center gap-1.5">
@@ -193,10 +163,8 @@ function MotTestCard({
 	const defects = getDefects(test);
 	const hasDefects = defects.length > 0;
 
-	const criticalCount = defects.filter(
-		(d) => d.type === "DANGEROUS" || d.type === "FAIL" || d.type === "MAJOR",
-	).length;
-	const advisoryCount = defects.filter((d) => d.type === "ADVISORY").length;
+	const criticalCount = countCritical(defects);
+	const advisoryCount = countAdvisories(defects);
 
 	return (
 		<div
@@ -343,29 +311,7 @@ function MotTestCard({
 // ---------------------------------------------------------------------------
 
 function MileageChart({ tests }: Readonly<{ tests: MotTest[] }>) {
-	// Build chronological data points from tests that have an odometer reading.
-	// The API returns tests newest-first, so we reverse for the chart.
-	const rawPoints = tests
-		.slice()
-		.reverse()
-		.filter((t) => t.odometerResultType === "READ" && t.odometerValue != null)
-		.map((t) => {
-			const date = new Date(t.completedDate);
-			return {
-				label: date.toLocaleDateString("en-GB", {
-					month: "short",
-					year: "numeric",
-				}),
-				mileage: Number(t.odometerValue),
-				unit: t.odometerUnit === "KM" ? "km" : "miles",
-			};
-		});
-
-	// Attach the mileage increase vs the previous data point
-	const points = rawPoints.map((p, i) => ({
-		...p,
-		increase: i === 0 ? null : p.mileage - (rawPoints[i - 1]?.mileage ?? 0),
-	}));
+	const points = buildMileagePoints(tests);
 
 	if (points.length < 2) return null;
 
@@ -500,10 +446,11 @@ export function MotHistory({
 	const [open, setOpen] = useState(false);
 	const tests = data?.motTests ?? [];
 	const isNewReg = !data?.motTests;
-	const totalTests = tests.length;
-	const passCount = tests.filter((t) => t.testResult === "PASSED").length;
-	const passRate =
-		totalTests > 0 ? Math.round((passCount / totalTests) * 100) : null;
+	const {
+		total: totalTests,
+		passed: passCount,
+		passRate,
+	} = summariseTests(tests);
 
 	return (
 		<div className="glass-card rounded-3xl">
