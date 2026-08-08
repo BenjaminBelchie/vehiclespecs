@@ -3,11 +3,15 @@ function parseDate(value: string) {
 	return Number.isNaN(date.getTime()) ? null : date;
 }
 
-// "2025-02" → "Feb 2025". A day is appended because Date cannot parse YYYY-MM
-// reliably across engines — but that also means V8's lenient legacy parser
-// accepts some malformed input as a date instead of echoing it back.
+// Checked before parsing because a day has to be appended for Date to read
+// YYYY-MM, and V8's lenient parser would turn "2025" or "not-a-date" into a
+// plausible but wrong date rather than rejecting it.
+const YEAR_MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+// "2025-02" → "Feb 2025"
 export function formatMonthYear(value?: string | null): string | null {
 	if (!value) return null;
+	if (!YEAR_MONTH.test(value)) return value;
 	const date = parseDate(`${value}-01`);
 	if (!date) return value;
 	return date.toLocaleDateString("en-GB", { month: "short", year: "numeric" });

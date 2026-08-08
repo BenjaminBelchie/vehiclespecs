@@ -32,8 +32,20 @@ describe("taxStatusVariant", () => {
 		expect(taxStatusVariant("Taxed", null)).toBe("green");
 	});
 
+	it("is red when the due date has already passed", () => {
+		expect(taxStatusVariant("Taxed", "2026-05-01")).toBe("red");
+	});
+
+	it("is yellow on the due date itself", () => {
+		expect(taxStatusVariant("Taxed", "2026-06-15")).toBe("yellow");
+	});
+
 	it("is yellow for a SORN vehicle regardless of date", () => {
 		expect(taxStatusVariant("SORN", "2026-09-13")).toBe("yellow");
+	});
+
+	it("is yellow for a SORN vehicle even with a past due date", () => {
+		expect(taxStatusVariant("SORN", "2026-05-01")).toBe("yellow");
 	});
 
 	it("is red when untaxed", () => {
@@ -62,12 +74,16 @@ describe("motStatusVariant", () => {
 		expect(motStatusVariant("Valid", null)).toBe("green");
 	});
 
-	// Documents current behaviour rather than endorsing it: the "expiring soon"
-	// test is `days <= 30`, which a past date also satisfies, so a stale-but-
-	// "Valid" status shows amber rather than red. Likely a latent bug; changing
-	// it is a behaviour change and out of scope for this work.
-	it("is yellow — not red — when valid but the expiry has passed", () => {
-		expect(motStatusVariant("Valid", "2026-05-01")).toBe("yellow");
+	it("is red when the expiry has already passed", () => {
+		expect(motStatusVariant("Valid", "2026-05-01")).toBe("red");
+	});
+
+	it("is yellow on the expiry day itself", () => {
+		expect(motStatusVariant("Valid", "2026-06-15")).toBe("yellow");
+	});
+
+	it("is red the day after expiry", () => {
+		expect(motStatusVariant("Valid", "2026-06-14")).toBe("red");
 	});
 
 	it("is red when not valid", () => {

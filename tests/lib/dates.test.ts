@@ -27,10 +27,20 @@ describe("formatMonthYear", () => {
 		expect(formatMonthYear("")).toBeNull();
 	});
 
-	it("echoes back a value it cannot parse", () => {
-		// V8's lenient legacy parser accepts most non-numeric strings once "-01"
-		// is appended, so an out-of-range month is needed to force Invalid Date.
+	it("echoes back an out-of-range month", () => {
 		expect(formatMonthYear("2025-13")).toBe("2025-13");
+	});
+
+	// V8's lenient legacy parser would otherwise accept these once "-01" is
+	// appended and render a plausible but wrong date.
+	it.each([
+		"not-a-date",
+		"Feb 2025",
+		"2025",
+		"25-02",
+		"2025-2",
+	])("echoes back %o rather than inventing a date", (input) => {
+		expect(formatMonthYear(input)).toBe(input);
 	});
 });
 

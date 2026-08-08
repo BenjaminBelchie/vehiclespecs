@@ -4,9 +4,13 @@ export type StatusVariant = "green" | "yellow" | "red";
 
 const EXPIRING_SOON_DAYS = 30;
 
-function expiringSoon(date?: string | null) {
+// A date already in the past is overdue, not merely due soon. Callers with no
+// date recorded get green, since there is nothing to warn about.
+function expiryVariant(date?: string | null): StatusVariant {
 	const days = daysUntil(date);
-	return days !== null && days <= EXPIRING_SOON_DAYS;
+	if (days === null) return "green";
+	if (days < 0) return "red";
+	return days <= EXPIRING_SOON_DAYS ? "yellow" : "green";
 }
 
 export function taxStatusVariant(
@@ -14,7 +18,7 @@ export function taxStatusVariant(
 	taxDueDate?: string | null,
 ): StatusVariant {
 	if (taxStatus === "Taxed") {
-		return expiringSoon(taxDueDate) ? "yellow" : "green";
+		return expiryVariant(taxDueDate);
 	}
 	if (taxStatus === "SORN") {
 		return "yellow";
@@ -27,7 +31,7 @@ export function motStatusVariant(
 	motExpiryDate?: string | null,
 ): StatusVariant {
 	if (motStatus === "Valid") {
-		return expiringSoon(motExpiryDate) ? "yellow" : "green";
+		return expiryVariant(motExpiryDate);
 	}
 	return "red";
 }
