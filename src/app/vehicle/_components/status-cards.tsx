@@ -1,35 +1,11 @@
 "use client";
 
-function daysUntil(dateStr?: string | null): number | null {
-	if (!dateStr) return null;
-	const expiry = new Date(dateStr);
-	const today = new Date();
-	today.setHours(0, 0, 0, 0);
-	expiry.setHours(0, 0, 0, 0);
-	return Math.ceil(
-		(expiry.getTime() - today.getTime()) / (1000 * 60 * 60 * 24),
-	);
-}
-
-function formatDate(dateStr?: string | null): string | null {
-	if (!dateStr) return null;
-	const d = new Date(dateStr);
-	if (Number.isNaN(d.getTime())) return dateStr;
-	const day = d.getDate();
-	const suffix =
-		day % 10 === 1 && day !== 11
-			? "st"
-			: day % 10 === 2 && day !== 12
-				? "nd"
-				: day % 10 === 3 && day !== 13
-					? "rd"
-					: "th";
-	const month = d.toLocaleDateString("en-GB", { month: "short" });
-	const year = d.getFullYear();
-	return `${day}${suffix} ${month} ${year}`;
-}
-
-type StatusVariant = "green" | "yellow" | "red";
+import {
+	motStatusVariant,
+	type StatusVariant,
+	taxStatusVariant,
+} from "~/app/vehicle/_components/status-cards.helpers";
+import { daysUntil, formatOrdinalDate } from "~/lib/dates";
 
 const statusStyles: Record<
 	StatusVariant,
@@ -108,7 +84,7 @@ function StatusCard({
 			</div>
 			{dateValue && (
 				<p className={`text-xs ${s.meta}`}>
-					{dateLabel}: {formatDate(dateValue) ?? dateValue}
+					{dateLabel}: {formatOrdinalDate(dateValue) ?? dateValue}
 					{days !== null && days >= 0 && (
 						<span className="ml-1.5 font-medium">
 							(
@@ -134,14 +110,7 @@ export function TaxStatusCard({
 	taxStatus,
 	taxDueDate,
 }: Readonly<{ taxStatus?: string | null; taxDueDate?: string | null }>) {
-	const days = daysUntil(taxDueDate);
-
-	let variant: StatusVariant = "red";
-	if (taxStatus === "Taxed") {
-		variant = days !== null && days <= 30 ? "yellow" : "green";
-	} else if (taxStatus === "SORN") {
-		variant = "yellow";
-	}
+	const variant = taxStatusVariant(taxStatus, taxDueDate);
 
 	return (
 		<StatusCard
@@ -170,12 +139,7 @@ export function MotStatusCard({
 	motStatus,
 	motExpiryDate,
 }: Readonly<{ motStatus?: string | null; motExpiryDate?: string | null }>) {
-	const days = daysUntil(motExpiryDate);
-
-	let variant: StatusVariant = "red";
-	if (motStatus === "Valid") {
-		variant = days !== null && days <= 30 ? "yellow" : "green";
-	}
+	const variant = motStatusVariant(motStatus, motExpiryDate);
 
 	return (
 		<StatusCard

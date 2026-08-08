@@ -27,6 +27,7 @@ All env vars are declared and validated in [src/env.js](src/env.js) — add new 
 - **External responses are Zod-parsed** at the client boundary; the raw JSON is also stored in `dvla_cache.rawResponse`.
 - **Routes:** `/` (reg search) → `/vehicle?reg=XXX` (DVLA grid, MOT history, trim selector, save) and `/garage` (saved cars). Server pages are thin; the work happens in the colocated `"use client"` component.
 - **Services vs routers:** every router's logic lives in [src/server/api/services/](src/server/api/services/) — plain functions taking `Db` first, with the Zod input schemas exported alongside, tested in isolation. Routers only define procedures and delegate; keep them that way. Services that call an external API take the client function as a trailing parameter defaulted to the real one, so tests inject a stub instead of mocking modules.
+- **[src/lib/](src/lib/)** holds shared pure helpers used across components (e.g. date formatting). Logic specific to a single component instead lives in a colocated `*.helpers.ts` file next to its `.tsx`, extracted so it can be unit tested without rendering.
 
 ## Code comments
 
@@ -47,4 +48,4 @@ npm test            # vitest run
 npm run build       # next build — catches RSC/client boundary errors
 ```
 
-Tests are Vitest against PGlite (in-process Postgres, no Docker) — see [src/test/db.ts](src/test/db.ts). Schema changes also need `npm run db:generate` (writes a migration to [drizzle/](drizzle/)) then `npm run db:push` or `npm run db:migrate`.
+Tests live in a top-level [tests/](tests/) tree mirroring `src/`. Test files import from `src/` using the `~/*` alias; test-support utilities under `tests/support/` are imported via `~~/*` — see [tests/support/db.ts](tests/support/db.ts) for the Vitest/PGlite setup (in-process Postgres, no Docker). Run `npm run test:coverage` for a coverage report. Schema changes also need `npm run db:generate` (writes a migration to [drizzle/](drizzle/)) then `npm run db:push` or `npm run db:migrate`.

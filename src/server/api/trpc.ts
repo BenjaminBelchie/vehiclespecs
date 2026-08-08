@@ -12,7 +12,8 @@ import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import { ZodError } from "zod";
 
-import { db } from "~/server/db";
+import { env } from "~/env";
+import { type Db, db } from "~/server/db";
 
 /**
  * 1. CONTEXT
@@ -26,12 +27,15 @@ import { db } from "~/server/db";
  *
  * @see https://trpc.io/docs/server/context
  */
-export const createTRPCContext = async (opts: { headers: Headers }) => {
+export const createTRPCContext = async (opts: {
+	headers: Headers;
+	db?: Db;
+}) => {
 	const { userId } = await auth();
 	return {
-		db,
+		db: opts.db ?? db,
 		userId,
-		...opts,
+		headers: opts.headers,
 	};
 };
 
@@ -44,6 +48,9 @@ export const createTRPCContext = async (opts: { headers: Headers }) => {
  */
 const t = initTRPC.context<typeof createTRPCContext>().create({
 	transformer: superjson,
+	// The artificial delay in timingMiddleware is for local development only.
+	// The default would also treat the test environment as dev.
+	isDev: env.NODE_ENV === "development",
 	errorFormatter({ shape, error }) {
 		return {
 			...shape,

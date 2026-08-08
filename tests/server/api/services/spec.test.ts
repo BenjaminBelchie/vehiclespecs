@@ -5,7 +5,7 @@ import {
 	listSpecsByMakeAndYear,
 } from "~/server/api/services/spec";
 import { type NewVehicleSpec, vehicleSpecs } from "~/server/db/schema";
-import { createTestDb, resetTestDb, type TestDb } from "~/test/db";
+import { createTestDb, resetTestDb, type TestDb } from "~~/support/db";
 
 let db: TestDb;
 

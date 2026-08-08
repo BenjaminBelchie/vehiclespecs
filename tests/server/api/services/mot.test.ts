@@ -8,7 +8,7 @@ import {
 	motHistoryInput,
 } from "~/server/api/services/mot";
 import { motHistoryCache } from "~/server/db/schema";
-import { createTestDb, resetTestDb, type TestDb } from "~/test/db";
+import { createTestDb, resetTestDb, type TestDb } from "~~/support/db";
 
 const REG = "AB12CDE";
 

@@ -9,7 +9,7 @@ import {
 	vehicleLookupInput,
 } from "~/server/api/services/vehicle";
 import { dvlaCache } from "~/server/db/schema";
-import { createTestDb, resetTestDb, type TestDb } from "~/test/db";
+import { createTestDb, resetTestDb, type TestDb } from "~~/support/db";
 
 const REG = "AB12CDE";
 
