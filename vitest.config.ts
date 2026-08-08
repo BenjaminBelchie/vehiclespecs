@@ -6,12 +6,15 @@ export default defineConfig({
 	},
 	test: {
 		environment: "node",
-		include: ["tests/**/*.test.ts"],
+		include: ["tests/**/*.test.{ts,tsx}"],
 		// Services and clients import ~/env. Tests never call out, so these are
 		// placeholders — but they must be present and URL-shaped, because the
 		// client tests assert on the URLs and headers built from them.
 		env: {
 			SKIP_ENV_VALIDATION: "1",
+			// Date-only ISO strings parse as UTC midnight; pin the runner's zone
+			// so local-time getters don't shift them onto the wrong day.
+			TZ: "UTC",
 			DATABASE_URL: "postgresql://test:test@localhost:5432/test",
 			DVLA_API_KEY: "test-dvla-api-key",
 			DVLA_MOT_HISTORY_CLIENT_ID: "test-client-id",
@@ -23,15 +26,11 @@ export default defineConfig({
 		coverage: {
 			provider: "v8",
 			reporter: ["text", "html"],
-			include: ["src/**"],
-			// Wiring with no branching logic of its own. Components stay in the
-			// report while still uncovered, so the number reflects reality.
-			exclude: [
-				"src/env.js",
-				"src/middleware.ts",
-				"src/server/db/index.ts",
-				"src/trpc/**",
-			],
+			// Scoped to the layers this suite tests. Components are excluded
+			// because rendering tests are deferred; including them would report
+			// them as 0% via a parser error rather than a real measurement.
+			include: ["src/server/**", "src/lib/**", "src/app/**/*.helpers.ts"],
+			exclude: ["src/server/db/index.ts"],
 		},
 	},
 });

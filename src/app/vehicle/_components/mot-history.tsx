@@ -24,7 +24,6 @@ import type { Defect, MotApiTest } from "~/server/api/clients/mot";
 import type { RouterOutputs } from "~/trpc/react";
 
 type MotData = RouterOutputs["mot"]["getHistory"];
-type MotTest = MotApiTest;
 
 const severityStyles: Record<
 	DefectType,
@@ -157,7 +156,7 @@ function DefectList({ defects }: Readonly<{ defects: Defect[] }>) {
 function MotTestCard({
 	test,
 	index,
-}: Readonly<{ test: MotTest; index: number }>) {
+}: Readonly<{ test: MotApiTest; index: number }>) {
 	const [expanded, setExpanded] = useState(index === 0);
 	const passed = test.testResult === "PASSED";
 	const defects = getDefects(test);
@@ -310,7 +309,7 @@ function MotTestCard({
 // Mileage chart
 // ---------------------------------------------------------------------------
 
-function MileageChart({ tests }: Readonly<{ tests: MotTest[] }>) {
+function MileageChart({ tests }: Readonly<{ tests: MotApiTest[] }>) {
 	const points = buildMileagePoints(tests);
 
 	if (points.length < 2) return null;

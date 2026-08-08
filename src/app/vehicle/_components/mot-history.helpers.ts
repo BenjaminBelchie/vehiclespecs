@@ -1,6 +1,6 @@
 import type { Defect, MotApiTest } from "~/server/api/clients/mot";
 
-export const SEVERITY_ORDER = [
+const SEVERITY_ORDER = [
 	"DANGEROUS",
 	"FAIL",
 	"MAJOR",
@@ -29,9 +29,7 @@ export function getDefects(test: MotApiTest): Defect[] {
 	return "defects" in test && Array.isArray(test.defects) ? test.defects : [];
 }
 
-// Returns an array rather than a record so the display order is part of the
-// contract instead of relying on object key insertion order. Defect types
-// outside SEVERITY_ORDER have no group to render in and are dropped.
+// Defect types outside SEVERITY_ORDER have no group to render in and are dropped.
 export function groupDefectsBySeverity(defects: Defect[]): DefectGroup[] {
 	const groups: DefectGroup[] = [];
 

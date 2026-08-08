@@ -4,7 +4,8 @@ function parseDate(value: string) {
 }
 
 // "2025-02" → "Feb 2025". A day is appended because Date cannot parse YYYY-MM
-// reliably across engines.
+// reliably across engines — but that also means V8's lenient legacy parser
+// accepts some malformed input as a date instead of echoing it back.
 export function formatMonthYear(value?: string | null): string | null {
 	if (!value) return null;
 	const date = parseDate(`${value}-01`);
