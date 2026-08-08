@@ -7,5 +7,8 @@ export default defineConfig({
 	test: {
 		environment: "node",
 		include: ["src/**/*.test.ts"],
+		// Services import the API clients, which import ~/env. Tests never call out,
+		// so they run without real credentials.
+		env: { SKIP_ENV_VALIDATION: "1" },
 	},
 });

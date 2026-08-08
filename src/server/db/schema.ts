@@ -13,6 +13,9 @@ import {
 	uniqueIndex,
 } from "drizzle-orm/pg-core";
 
+// Type-only, so the schema stays free of the client's runtime env dependency.
+import type { MotResponse } from "~/server/api/clients/mot";
+
 // ---------------------------------------------------------------------------
 // Enums
 // ---------------------------------------------------------------------------
@@ -211,8 +214,8 @@ export const motHistoryCache = pgTable(
 		id: serial("id").primaryKey(),
 		registration: text("registration").notNull(),
 
-		// Full parsed test list stored as JSONB — structure mirrors DVSA response
-		tests: jsonb("tests").$type<MotTest[]>().notNull(),
+		// The whole DVSA response, so the vehicle metadata is cached alongside the tests
+		tests: jsonb("tests").$type<MotResponse>().notNull(),
 
 		fetchedAt: timestamp("fetched_at").defaultNow().notNull(),
 	},
@@ -294,24 +297,3 @@ export type NewMotHistoryCache = InferInsertModel<typeof motHistoryCache>;
 
 export type SavedCar = InferSelectModel<typeof savedCars>;
 export type NewSavedCar = InferInsertModel<typeof savedCars>;
-
-// ---------------------------------------------------------------------------
-// DVSA MOT test shape (used for the JSONB `tests` column type)
-// ---------------------------------------------------------------------------
-
-export type MotTest = {
-	completedDate: string; // "YYYY.MM.DD HH:mm:ss"
-	testResult: "PASSED" | "FAILED";
-	expiryDate?: string; // "YYYY.MM.DD" — present on passes
-	odometerValue?: number;
-	odometerUnit?: "mi" | "km";
-	motTestNumber: string;
-	advisories: MotRfrItem[];
-	failures: MotRfrItem[];
-};
-
-export type MotRfrItem = {
-	text: string;
-	type: "ADVISORY" | "MINOR" | "MAJOR" | "DANGEROUS";
-	dangerous: boolean;
-};
