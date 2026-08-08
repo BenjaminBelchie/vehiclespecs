@@ -1,33 +1,6 @@
 "use client";
 
-function daysUntil(dateStr?: string | null): number | null {
-	if (!dateStr) return null;
-	const expiry = new Date(dateStr);
-	const today = new Date();
-	today.setHours(0, 0, 0, 0);
-	expiry.setHours(0, 0, 0, 0);
-	return Math.ceil(
-		(expiry.getTime() - today.getTime()) / (1000 * 60 * 60 * 24),
-	);
-}
-
-function formatDate(dateStr?: string | null): string | null {
-	if (!dateStr) return null;
-	const d = new Date(dateStr);
-	if (Number.isNaN(d.getTime())) return dateStr;
-	const day = d.getDate();
-	const suffix =
-		day % 10 === 1 && day !== 11
-			? "st"
-			: day % 10 === 2 && day !== 12
-				? "nd"
-				: day % 10 === 3 && day !== 13
-					? "rd"
-					: "th";
-	const month = d.toLocaleDateString("en-GB", { month: "short" });
-	const year = d.getFullYear();
-	return `${day}${suffix} ${month} ${year}`;
-}
+import { daysUntil, formatOrdinalDate } from "~/lib/dates";
 
 type StatusVariant = "green" | "yellow" | "red";
 
@@ -108,7 +81,7 @@ function StatusCard({
 			</div>
 			{dateValue && (
 				<p className={`text-xs ${s.meta}`}>
-					{dateLabel}: {formatDate(dateValue) ?? dateValue}
+					{dateLabel}: {formatOrdinalDate(dateValue) ?? dateValue}
 					{days !== null && days >= 0 && (
 						<span className="ml-1.5 font-medium">
 							(

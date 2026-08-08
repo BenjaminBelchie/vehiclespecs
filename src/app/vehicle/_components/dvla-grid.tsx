@@ -1,17 +1,9 @@
 "use client";
 
+import { formatMonthYear } from "~/lib/dates";
 import type { RouterOutputs } from "~/trpc/react";
 
 type DvlaData = RouterOutputs["vehicle"]["lookup"];
-
-// YYYY-MM → "Feb 2025"
-function formatMonthYear(value?: string | null): string | undefined {
-	if (!value) return undefined;
-	// Append a day so Date can parse YYYY-MM reliably
-	const d = new Date(`${value}-01`);
-	if (Number.isNaN(d.getTime())) return value;
-	return d.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
-}
 
 function DataField({
 	label,

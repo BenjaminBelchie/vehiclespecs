@@ -10,6 +10,7 @@ import {
 	XAxis,
 	YAxis,
 } from "recharts";
+import { formatShortDate } from "~/lib/dates";
 import type { RouterOutputs } from "~/trpc/react";
 
 type MotData = RouterOutputs["mot"]["getHistory"];
@@ -21,17 +22,6 @@ type Defect = NonNullable<
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function formatDate(dateStr?: string | null): string {
-	if (!dateStr) return "—";
-	const d = new Date(dateStr);
-	if (Number.isNaN(d.getTime())) return dateStr;
-	return d.toLocaleDateString("en-GB", {
-		day: "numeric",
-		month: "short",
-		year: "numeric",
-	});
-}
 
 function getDefects(
 	test: MotTest,
@@ -269,11 +259,11 @@ function MotTestCard({
 
 						<div>
 							<p className="font-display font-semibold text-sm text-text-primary">
-								{formatDate(test.completedDate)}
+								{formatShortDate(test.completedDate) ?? "—"}
 							</p>
 							{test.expiryDate && (
 								<p className="text-text-secondary text-xs">
-									Expires {formatDate(test.expiryDate)}
+									Expires {formatShortDate(test.expiryDate) ?? "—"}
 								</p>
 							)}
 						</div>
@@ -596,7 +586,8 @@ export function MotHistory({
 									</p>
 									{data.motTestDueDate && (
 										<p className="mt-2 font-medium text-brand-600 text-xs">
-											First MOT due: {formatDate(data.motTestDueDate)}
+											First MOT due:{" "}
+											{formatShortDate(data.motTestDueDate) ?? "—"}
 										</p>
 									)}
 								</div>
