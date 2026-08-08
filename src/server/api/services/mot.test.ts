@@ -5,6 +5,7 @@ import { MotApiError, type MotResponse } from "~/server/api/clients/mot";
 import {
 	getCachedMotHistory,
 	type MotFetcher,
+	motHistoryInput,
 } from "~/server/api/services/mot";
 import { motHistoryCache } from "~/server/db/schema";
 import { createTestDb, resetTestDb, type TestDb } from "~/test/db";
@@ -30,10 +31,10 @@ function fetcherThrowing(error: unknown) {
 	return vi.fn<MotFetcher>().mockRejectedValue(error);
 }
 
-async function seedCache(db: TestDb, tests: unknown, fetchedAt: Date) {
+async function seedCache(db: TestDb, tests: MotResponse, fetchedAt: Date) {
 	await db.insert(motHistoryCache).values({
 		registration: REG,
-		tests: tests as never,
+		tests,
 		fetchedAt,
 	});
 }
@@ -50,6 +51,15 @@ beforeAll(async () => {
 
 beforeEach(async () => {
 	await resetTestDb(db);
+});
+
+describe("motHistoryInput", () => {
+	it("normalises whitespace and case before validation", () => {
+		const result = motHistoryInput.parse({
+			registrationNumber: " ab12 cde ",
+		});
+		expect(result.registrationNumber).toBe("AB12CDE");
+	});
 });
 
 describe("getCachedMotHistory", () => {

@@ -21,7 +21,7 @@ All env vars are declared and validated in [src/env.js](src/env.js) — add new 
 
 ## Architecture
 
-- **Data flow:** client component → tRPC hook (`~/trpc/react`) → router in [src/server/api/routers/](src/server/api/routers/) → cache check in Postgres → external API on miss → upsert cache. Both `vehicle` and `mot` routers follow the same `cachedLookup` shape (normalise reg → check `fetchedAt` age → fetch → `onConflictDoUpdate`).
+- **Data flow:** client component → tRPC hook (`~/trpc/react`) → router in [src/server/api/routers/](src/server/api/routers/) → cache check in Postgres → external API on miss → upsert cache. The `vehicle` router and the `mot` service (via the router's delegation) follow the same `cachedLookup` shape (normalise reg → check `fetchedAt` age → fetch → `onConflictDoUpdate`).
 - **Registrations are always normalised** (whitespace stripped, uppercased) before any cache read/write or API call.
 - **Procedures:** `publicProcedure` for lookups, `authedProcedure` (guarantees `ctx.userId`) for anything garage-related.
 - **External responses are Zod-parsed** at the client boundary; the raw JSON is also stored in `dvla_cache.rawResponse`.
