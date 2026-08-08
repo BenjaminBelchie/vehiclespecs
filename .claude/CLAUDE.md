@@ -1,0 +1,50 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+VehicleSpecs — a UK car lookup site. A user enters a registration plate, the app pulls DVLA vehicle data and DVSA MOT history, lets them pick a trim/spec from an internal database, and (when signed in) save cars to a garage. Full requirements live in [vehiclespecs-feature-spec.md](vehiclespecs-feature-spec.md).
+
+T3 stack: Next.js 15 App Router, tRPC v11, Drizzle + Postgres, Clerk, Tailwind v4, Biome.
+
+## Integrations
+
+| Integration | Where | Notes |
+|---|---|---|
+| DVLA Vehicle Enquiry API | [src/server/api/clients/dvla.ts](src/server/api/clients/dvla.ts) | `x-api-key` header. Cached in `dvla_cache` for 1h. |
+| DVSA MOT History API | [src/server/api/clients/mot.ts](src/server/api/clients/mot.ts) | OAuth2 client-credentials + API key; token cached in-process. Cached in `mot_history_cache` for 24h. Spec: [mot_history_open_api_specification.yml](mot_history_open_api_specification.yml) |
+| Clerk | [src/middleware.ts](src/middleware.ts), [src/server/api/trpc.ts](src/server/api/trpc.ts) | No local users table — `savedCars.clerkUserId` is the Clerk `userId`. |
+| Postgres (Drizzle) | [src/server/db/](src/server/db/) | Local dev DB via `./start-database.sh` (Docker/WSL). |
+
+All env vars are declared and validated in [src/env.js](src/env.js) — add new ones there, not just to `.env`.
+
+## Architecture
+
+- **Data flow:** client component → tRPC hook (`~/trpc/react`) → router in [src/server/api/routers/](src/server/api/routers/) → cache check in Postgres → external API on miss → upsert cache. Both `vehicle` and `mot` routers follow the same `cachedLookup` shape (normalise reg → check `fetchedAt` age → fetch → `onConflictDoUpdate`).
+- **Registrations are always normalised** (whitespace stripped, uppercased) before any cache read/write or API call.
+- **Procedures:** `publicProcedure` for lookups, `authedProcedure` (guarantees `ctx.userId`) for anything garage-related.
+- **External responses are Zod-parsed** at the client boundary; the raw JSON is also stored in `dvla_cache.rawResponse`.
+- **Routes:** `/` (reg search) → `/vehicle?reg=XXX` (DVLA grid, MOT history, trim selector, save) and `/garage` (saved cars). Server pages are thin; the work happens in the colocated `"use client"` component.
+- **Services vs routers:** `garage` keeps its logic in [src/server/api/services/garage.ts](src/server/api/services/garage.ts) — plain functions taking `Db` first, with the Zod input schemas exported alongside, tested in isolation. The router only defines procedures and delegates. `vehicle`, `mot`, and `spec` still hold logic inline; move them to services when you next touch them.
+
+## Code comments
+
+Write code that explains itself — clear names, small functions, obvious structure — instead of narrating it in comments. Applies to all code written in this repo.
+
+- Only comment when the code genuinely can't carry the meaning: a non-obvious *why*, a workaround, a business rule, or a surprising external-API quirk.
+- Keep them to a single short line where possible.
+- No comments that restate the code, no section banners, no commented-out code, no changelog notes.
+
+## Quality gates
+
+Run after every change:
+
+```bash
+npm run typecheck   # tsc --noEmit
+npm run check       # biome lint + format (use check:write to autofix)
+npm test            # vitest run
+npm run build       # next build — catches RSC/client boundary errors
+```
+
+Tests are Vitest against PGlite (in-process Postgres, no Docker) — see [src/test/db.ts](src/test/db.ts). Schema changes also need `npm run db:generate` (writes a migration to [drizzle/](drizzle/)) then `npm run db:push` or `npm run db:migrate`.
