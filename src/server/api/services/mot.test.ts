@@ -54,11 +54,30 @@ beforeEach(async () => {
 });
 
 describe("motHistoryInput", () => {
-	it("normalises whitespace and case before validation", () => {
-		const result = motHistoryInput.parse({
-			registrationNumber: " ab12 cde ",
-		});
-		expect(result.registrationNumber).toBe("AB12CDE");
+	it("normalises the registration it hands to the service", () => {
+		expect(motHistoryInput.parse({ registrationNumber: " ab12 cde " })).toEqual(
+			{
+				registrationNumber: REG,
+			},
+		);
+	});
+
+	it("accepts a spaced plate that is only too long before normalising", () => {
+		expect(
+			motHistoryInput.safeParse({ registrationNumber: "AB12 CDE" }).success,
+		).toBe(true);
+	});
+
+	it("rejects a registration that is still too long once normalised", () => {
+		expect(
+			motHistoryInput.safeParse({ registrationNumber: "AB12 CDE 999" }).success,
+		).toBe(false);
+	});
+
+	it("rejects a registration that is empty once normalised", () => {
+		expect(
+			motHistoryInput.safeParse({ registrationNumber: "   " }).success,
+		).toBe(false);
 	});
 });
 

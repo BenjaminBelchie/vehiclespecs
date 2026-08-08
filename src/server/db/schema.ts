@@ -12,6 +12,8 @@ import {
 	timestamp,
 	uniqueIndex,
 } from "drizzle-orm/pg-core";
+
+// Type-only, so the schema stays free of the client's runtime env dependency.
 import type { MotResponse } from "~/server/api/clients/mot";
 
 // ---------------------------------------------------------------------------
@@ -212,6 +214,7 @@ export const motHistoryCache = pgTable(
 		id: serial("id").primaryKey(),
 		registration: text("registration").notNull(),
 
+		// The whole DVSA response, so the vehicle metadata is cached alongside the tests
 		tests: jsonb("tests").$type<MotResponse>().notNull(),
 
 		fetchedAt: timestamp("fetched_at").defaultNow().notNull(),
