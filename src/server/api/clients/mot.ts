@@ -148,8 +148,9 @@ export async function getMotHistory(
 	const normalised = registration.replaceAll(/\s/g, "").toUpperCase();
 	const accessToken = await getAccessToken();
 
+	const baseUrl = env.DVLA_MOT_HISTORY_BASE_URL.replace(/\/+$/, "");
 	const response = await fetch(
-		`${env.DVLA_MOT_HISTORY_BASE_URL}/v1/trade/vehicles/registration/${encodeURIComponent(normalised)}`,
+		`${baseUrl}/v1/trade/vehicles/registration/${encodeURIComponent(normalised)}`,
 		{
 			headers: {
 				Authorization: `Bearer ${accessToken}`,

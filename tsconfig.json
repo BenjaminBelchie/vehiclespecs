@@ -44,6 +44,8 @@
 		"generated",
 		"coverage",
 		"playwright-report",
-		"test-results"
+		"test-results",
+		"e2e",
+		"playwright.config.ts"
 	]
 }
