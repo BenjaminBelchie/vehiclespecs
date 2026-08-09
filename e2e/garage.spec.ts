@@ -27,6 +27,8 @@ test("saving a vehicle puts it in the garage and removing it empties it", async 
 	await expect(
 		page.getByRole("heading", { name: "FORD", exact: false }),
 	).toBeVisible();
+	await expect(page.getByText(REGS.canonical)).toBeVisible();
+	await expect(page.getByText("Blue · 2018")).toBeVisible();
 
 	await page.getByRole("link", { name: "View Profile" }).click();
 	await expect(page).toHaveURL(new RegExp(`reg=${REGS.canonical}`));

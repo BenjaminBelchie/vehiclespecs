@@ -81,4 +81,9 @@ test("the mini search bar looks up a different vehicle", async ({ page }) => {
 
 	await expect(page).toHaveURL(`/vehicle?reg=${REGS.second}`);
 	await expect(page.getByRole("heading", { name: "TOYOTA" })).toBeVisible();
+
+	await page.getByRole("button", { name: /MOT History/ }).click();
+	// Only the stub returns an empty motTests array for an unseeded plate; a
+	// live DVSA call would return real tests or an error, not this text.
+	await expect(page.getByText("No MOT test records found.")).toBeVisible();
 });

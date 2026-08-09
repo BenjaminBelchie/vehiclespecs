@@ -10,6 +10,7 @@ export const REGS = {
 	notFound: "NOTFND1",
 	motFail: "MOTFAIL",
 	tooLong: "TOOLONGREG",
+	probe: "PROBE01",
 } as const;
 
 export const canonicalVehicle: DvlaVehicle = {

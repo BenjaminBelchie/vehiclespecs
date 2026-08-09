@@ -1,6 +1,8 @@
 import { clerk, clerkSetup } from "@clerk/testing/playwright";
 import { expect, test as setup } from "@playwright/test";
 
+import { CLERK_STORAGE_STATE_PATH } from "./support/storage-state";
+
 setup.describe.configure({ mode: "serial" });
 
 setup("clerk setup", async () => {
@@ -21,5 +23,5 @@ setup("authenticate and save storage state", async ({ page }) => {
 		page.getByRole("heading", { name: /Saved Vehicles/ }),
 	).toBeVisible();
 
-	await page.context().storageState({ path: "e2e/.clerk/user.json" });
+	await page.context().storageState({ path: CLERK_STORAGE_STATE_PATH });
 });

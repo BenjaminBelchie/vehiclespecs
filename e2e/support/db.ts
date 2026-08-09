@@ -13,6 +13,15 @@ export function e2eDatabaseUrl() {
 			"E2E_DATABASE_URL is not set. Copy .env.e2e.example to .env.e2e and fill it in.",
 		);
 	}
+
+	const name = new URL(url).pathname.slice(1);
+	if (!name.endsWith("_e2e")) {
+		throw new Error(
+			`E2E_DATABASE_URL points at database "${name}", which does not end in "_e2e". ` +
+				"Every table in this database is truncated before each test run — point it at a dedicated *_e2e database.",
+		);
+	}
+
 	return url;
 }
 

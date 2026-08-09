@@ -39,6 +39,7 @@ yarn-error.log*
 .env
 .env*.local
 .env.e2e
+.env.e2e.bak*
 
 # vercel
 .vercel

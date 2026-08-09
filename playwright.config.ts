@@ -1,7 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 import dotenv from "dotenv";
 
-dotenv.config({ path: ".env.e2e" });
+import { CLERK_STORAGE_STATE_PATH } from "./e2e/support/storage-state";
+
+dotenv.config({ path: ".env.e2e", quiet: true });
 
 const STUB_URL = "http://localhost:3002";
 
@@ -36,7 +38,7 @@ export default defineConfig({
 			testMatch: /garage\.spec\.ts/,
 			use: {
 				...devices["Desktop Chrome"],
-				storageState: "e2e/.clerk/user.json",
+				storageState: CLERK_STORAGE_STATE_PATH,
 			},
 			dependencies: ["db-setup", "clerk-setup"],
 		},

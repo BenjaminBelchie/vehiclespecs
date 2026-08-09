@@ -1,6 +1,10 @@
 import { expect, test as setup } from "@playwright/test";
+import { eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 
+import { dvlaCache } from "~/server/db/schema";
+
+import { REGS } from "./support/data";
 import {
 	createDatabaseIfMissing,
 	createE2eDb,
@@ -26,10 +30,25 @@ setup("create and migrate the e2e database", async () => {
 });
 
 setup("verify the app under test is the e2e app", async ({ page }) => {
-	// The stub answers every unknown plate with VAUXHALL, and the lookup has
-	// to write through to the e2e database to get here. A stray server on
-	// 3001 pointed at the real .env would fail both halves.
-	await page.goto("/vehicle?reg=PROBE01");
+	// The stub answers every unknown plate with VAUXHALL. That alone only
+	// proves the stub was reached, so also confirm the cache write landed in
+	// the e2e database rather than a stray server's dev database.
+	await page.goto(`/vehicle?reg=${REGS.probe}`);
 
 	await expect(page.getByRole("heading", { name: "VAUXHALL" })).toBeVisible();
+
+	const { client, db } = createE2eDb();
+	try {
+		await expect
+			.poll(async () => {
+				const rows = await db
+					.select()
+					.from(dvlaCache)
+					.where(eq(dvlaCache.registration, REGS.probe));
+				return rows.length;
+			})
+			.toBe(1);
+	} finally {
+		await client.end();
+	}
 });

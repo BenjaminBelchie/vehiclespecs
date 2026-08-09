@@ -50,8 +50,11 @@ export const env = createEnv({
 		DVLA_MOT_HISTORY_API_KEY: process.env.DVLA_MOT_HISTORY_API_KEY,
 		DVLA_MOT_HISTORY_SCOPE_URL: process.env.DVLA_MOT_HISTORY_SCOPE_URL,
 		DVLA_MOT_HISTORY_TOKEN_URL: process.env.DVLA_MOT_HISTORY_TOKEN_URL,
-		DVLA_API_BASE_URL: process.env.DVLA_API_BASE_URL,
-		DVLA_MOT_HISTORY_BASE_URL: process.env.DVLA_MOT_HISTORY_BASE_URL,
+		DVLA_API_BASE_URL:
+			process.env.DVLA_API_BASE_URL ??
+			"https://driver-vehicle-licensing.api.gov.uk/vehicle-enquiry/v1/vehicles",
+		DVLA_MOT_HISTORY_BASE_URL:
+			process.env.DVLA_MOT_HISTORY_BASE_URL ?? "https://history.mot.api.gov.uk",
 		NODE_ENV: process.env.NODE_ENV,
 		// NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,
 	},
