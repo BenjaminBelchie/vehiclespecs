@@ -18,7 +18,11 @@
 		}
 	},
 	"formatter": {
-		"enabled": true
+		"enabled": true,
+		// Matches `* text=auto eol=lf` in .gitattributes. Stated explicitly
+		// because the two have to agree — if git checks files out with CRLF,
+		// every formatted file fails `biome check`.
+		"lineEnding": "lf"
 	},
 	"linter": {
 		"enabled": true,

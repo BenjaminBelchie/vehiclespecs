@@ -1,0 +1,14 @@
+# Biome formats with LF. Without `eol=lf`, core.autocrlf=true checks files out
+# with CRLF on Windows, so `npm run check` fails on a clean clone and git reports
+# every Biome-formatted file as modified with a zero-byte content diff.
+* text=auto eol=lf
+
+# Images and icons must never be line-ending converted.
+*.png binary
+*.ico binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.woff binary
+*.woff2 binary
