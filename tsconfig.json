@@ -39,5 +39,11 @@
 		"**/*.js",
 		".next/types/**/*.ts"
 	],
-	"exclude": ["node_modules", "generated", "coverage"]
+	"exclude": [
+		"node_modules",
+		"generated",
+		"coverage",
+		"playwright-report",
+		"test-results"
+	]
 }
