@@ -46,6 +46,23 @@ npm run typecheck   # tsc --noEmit
 npm run check       # biome lint + format (use check:write to autofix)
 npm test            # vitest run
 npm run build       # next build — catches RSC/client boundary errors
+npm run test:e2e    # playwright — needs Postgres and .env.e2e
 ```
 
 Tests live in a top-level [tests/](tests/) tree mirroring `src/`. Test files import from `src/` using the `~/*` alias; test-support utilities under `tests/support/` are imported via `~~/*` — see [tests/support/db.ts](tests/support/db.ts) for the Vitest/PGlite setup (in-process Postgres, no Docker). Run `npm run test:coverage` for a coverage report. Schema changes also need `npm run db:generate` (writes a migration to [drizzle/](drizzle/)) then `npm run db:push` or `npm run db:migrate`.
+
+Two separate test trees:
+
+- **[tests/](tests/)** — Vitest, mirroring `src/`. In-process Postgres via PGlite, no
+  Docker, no server. Services and clients are tested in isolation with injected stubs.
+- **[e2e/](e2e/)** — Playwright, driving a production build on port 3001 against a
+  dedicated `vehiclespecs_e2e` database. DVLA and DVSA are never called: the happy paths
+  seed `dvla_cache` / `mot_history_cache` so the services find a cache hit, and the
+  cache-miss branches hit a local stub server on port 3002 that `DVLA_API_BASE_URL`,
+  `DVLA_MOT_HISTORY_BASE_URL` and `DVLA_MOT_HISTORY_TOKEN_URL` are pointed at.
+
+Running `e2e/` for the first time needs `.env.e2e` (copy `.env.e2e.example`) and a Clerk
+dev-instance user matching `E2E_CLERK_USER_EMAIL`. The database is created and migrated
+automatically. Tests run with `workers: 1` because each one truncates every table.
+
+The app-under-test server uses `reuseExistingServer` locally, so a process already listening on port 3001 is adopted rather than replaced. If that were a `next start` pointed at the real `.env`, the suite would silently run against the dev database and the live APIs. The second `db-setup` test guards against exactly this: it loads a probe registration and asserts the stub's canned response, failing loudly if the server on 3001 is not the e2e app.
