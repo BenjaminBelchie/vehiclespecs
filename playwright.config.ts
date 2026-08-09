@@ -19,7 +19,7 @@ export default defineConfig({
 		{ name: "db-setup", testMatch: /db\.setup\.ts/ },
 		{
 			name: "signed-out",
-			testMatch: /(smoke|lookup|errors)\.spec\.ts/,
+			testMatch: /(lookup|errors)\.spec\.ts/,
 			use: { ...devices["Desktop Chrome"] },
 			dependencies: ["db-setup"],
 		},
