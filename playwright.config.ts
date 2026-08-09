@@ -18,10 +18,27 @@ export default defineConfig({
 	projects: [
 		{ name: "db-setup", testMatch: /db\.setup\.ts/ },
 		{
+			name: "clerk-setup",
+			testMatch: /clerk\.setup\.ts/,
+			use: { ...devices["Desktop Chrome"] },
+			dependencies: ["db-setup"],
+		},
+		{
+			// No clerk-setup dependency: a Clerk outage should fail only the
+			// garage suite, not the whole run.
 			name: "signed-out",
 			testMatch: /(lookup|errors)\.spec\.ts/,
 			use: { ...devices["Desktop Chrome"] },
 			dependencies: ["db-setup"],
+		},
+		{
+			name: "signed-in",
+			testMatch: /garage\.spec\.ts/,
+			use: {
+				...devices["Desktop Chrome"],
+				storageState: "e2e/.clerk/user.json",
+			},
+			dependencies: ["db-setup", "clerk-setup"],
 		},
 	],
 	webServer: [
