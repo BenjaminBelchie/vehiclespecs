@@ -1,5 +1,4 @@
-export const DVLA_URL =
-	"https://driver-vehicle-licensing.api.gov.uk/vehicle-enquiry/v1/vehicles";
+export const DVLA_URL = "https://dvla.test/vehicle-enquiry/v1/vehicles";
 
 // Deliberately typed loosely: these tests feed raw JSON through the schema, so
 // fixtures must be able to express invalid payloads too.

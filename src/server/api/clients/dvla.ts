@@ -1,9 +1,6 @@
 import { z } from "zod";
 import { env } from "~/env";
 
-const DVLA_BASE_URL =
-	"https://driver-vehicle-licensing.api.gov.uk/vehicle-enquiry/v1/vehicles";
-
 export const dvlaVehicleSchema = z.object({
 	registrationNumber: z.string(),
 	make: z.string().optional(),
@@ -49,7 +46,7 @@ export async function lookupVehicle(
 ): Promise<DvlaVehicle> {
 	const normalised = registrationNumber.replaceAll(/\s/g, "").toUpperCase();
 
-	const response = await fetch(DVLA_BASE_URL, {
+	const response = await fetch(env.DVLA_API_BASE_URL, {
 		method: "POST",
 		headers: {
 			"x-api-key": env.DVLA_API_KEY,
