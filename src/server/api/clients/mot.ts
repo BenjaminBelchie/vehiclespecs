@@ -1,8 +1,6 @@
 import { z } from "zod";
 import { env } from "~/env";
 
-const MOT_BASE_URL = "https://history.mot.api.gov.uk";
-
 // ---------------------------------------------------------------------------
 // Zod schemas — mirrors the DVSA MOT History OpenAPI specification
 // ---------------------------------------------------------------------------
@@ -150,8 +148,9 @@ export async function getMotHistory(
 	const normalised = registration.replaceAll(/\s/g, "").toUpperCase();
 	const accessToken = await getAccessToken();
 
+	const baseUrl = env.DVLA_MOT_HISTORY_BASE_URL.replace(/\/+$/, "");
 	const response = await fetch(
-		`${MOT_BASE_URL}/v1/trade/vehicles/registration/${encodeURIComponent(normalised)}`,
+		`${baseUrl}/v1/trade/vehicles/registration/${encodeURIComponent(normalised)}`,
 		{
 			headers: {
 				Authorization: `Bearer ${accessToken}`,

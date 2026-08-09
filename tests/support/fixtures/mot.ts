@@ -1,7 +1,7 @@
 export const TOKEN_URL = "https://login.test/token";
 
 export function motHistoryUrl(registration: string) {
-	return `https://history.mot.api.gov.uk/v1/trade/vehicles/registration/${registration}`;
+	return `https://mot.test/v1/trade/vehicles/registration/${registration}`;
 }
 
 export function tokenBody(
